@@ -61,23 +61,13 @@ h1 {
 
 .summary { min-width: 0; }
 
-.summary-main, .summary-verdict {
+.summary-main {
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.summary-main {
   font-size: 14px;
   font-weight: 500;
-}
-
-.summary-verdict {
-  margin-top: 2px;
-  color: var(--gray-600);
-  font-size: 12px;
-  font-weight: 400;
 }
 
 .updated {
@@ -282,12 +272,6 @@ h1 {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-.summary-verdict {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .cols-verdict {
   display: inline-flex;
   align-items: center;
@@ -489,7 +473,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   h1 { grid-area: title; }
   .btn-refresh { grid-area: refresh; }
   .summary { grid-area: summary; }
-  .summary-main, .summary-verdict { white-space: normal; }
+  .summary-main { white-space: normal; }
   .updated { grid-area: updated; width: auto; text-align: left; }
   .cols { display: none; }
   .row, .skel-row {

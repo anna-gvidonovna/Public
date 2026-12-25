@@ -26,7 +26,6 @@
     refresh: document.getElementById("btn-refresh"),
     updated: document.getElementById("updated-at"),
     summaryMain: document.getElementById("summary-main"),
-    summaryVerdict: document.getElementById("summary-verdict"),
     statusLine: document.getElementById("status-line"),
     pills: document.getElementById("school-pills"),
     search: document.getElementById("search"),
@@ -281,28 +280,14 @@
     `).join("");
   }
 
-  function verdictShort(info) {
-    if (info.verdict === "no-headcount") return "нет численности";
-    if (info.verdict === "no-responses") return "нет ответов";
-    if (info.verdict === "census") return "ответили все";
-    if (info.verdict === "representative") return "хватает ответов";
-    if (info.n === 1) return "мало ответов";
-    return "недостаточно";
-  }
-
   function renderSummary() {
     if (!state.rows.length) {
       els.summaryMain.textContent = "— / — · —";
-      els.summaryVerdict.textContent = "—";
       return;
     }
     const info = aggregate(state.rows);
-    const known = state.rows.filter((row) => row.active != null);
-    const passed = known.filter((row) => evalRow(row).representative).length;
     const rate = info.N ? (info.n / info.N) * 100 : null;
     els.summaryMain.textContent = `${formatInt(info.n)} / ${formatInt(info.N || 0)} · ${formatPct(rate)}`;
-    const need = info.nMin == null ? "—" : (info.shortage > 0 ? `ещё ${formatInt(info.shortage)}` : "порог пройден");
-    els.summaryVerdict.textContent = `${verdictShort(info)} · ${need} · хватает у ${formatInt(passed)} из ${formatInt(known.length)}`;
   }
 
   function schoolMetaText(stats) {
