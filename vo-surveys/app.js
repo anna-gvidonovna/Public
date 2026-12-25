@@ -1,0 +1,662 @@
+(() => {
+  const STORAGE_KEY = "vo-surveys-dashboard-v1";
+  const AUTH_URL = "https://core.testograf.ru/survey/v1/share/authorization";
+  const LIST_URL = "https://core.testograf.ru/core/v1/list/response";
+  const STAT_URL = "https://core.testograf.ru/core/v1/get/stat_question";
+  const CONCURRENCY = 5;
+  const SKELETON_ROWS = 12;
+  const Stats = window.VoStats;
+
+  const state = {
+    data: null,
+    rows: [],
+    school: "all",
+    status: "all",
+    query: "",
+    sort: "school",
+    preset: "90-10",
+    updatedAt: null,
+    failed: {},
+    refreshing: false,
+    refreshDone: 0,
+    refreshTotal: 21,
+  };
+
+  const els = {
+    refresh: document.getElementById("btn-refresh"),
+    updated: document.getElementById("updated-at"),
+    summaryMain: document.getElementById("summary-main"),
+    summaryVerdict: document.getElementById("summary-verdict"),
+    statusLine: document.getElementById("status-line"),
+    pills: document.getElementById("school-pills"),
+    search: document.getElementById("search"),
+    statusFilters: document.getElementById("status-filters"),
+    preset: document.querySelector(".preset"),
+    sort: document.getElementById("sort"),
+    list: document.getElementById("list"),
+  };
+
+  function preset() {
+    return Stats.PRESETS[state.preset] || Stats.PRESETS["90-10"];
+  }
+
+  function formatInt(n) {
+    return Number(n).toLocaleString("ru-RU");
+  }
+
+  function formatPct(value) {
+    if (value == null || Number.isNaN(value)) return "—";
+    return `${value.toLocaleString("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 0 })}%`;
+  }
+
+  function formatMoscow(iso) {
+    if (!iso) return "—";
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "—";
+    const formatted = new Intl.DateTimeFormat("ru-RU", {
+      timeZone: "Europe/Moscow",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(date);
+    return `${formatted} МСК`;
+  }
+
+  function rateOf(row) {
+    if (row.active == null || row.active <= 0) return null;
+    return (row.responses / row.active) * 100;
+  }
+
+  function evalRow(row) {
+    return Stats.evaluate(row.responses, row.active, preset());
+  }
+
+  function aggregate(rows) {
+    const known = rows.filter((row) => row.active != null);
+    const n = known.reduce((sum, row) => sum + row.responses, 0);
+    const N = known.reduce((sum, row) => sum + row.active, 0);
+    return Stats.evaluate(n, N || null, preset());
+  }
+
+  function barWidth(row) {
+    const rate = rateOf(row);
+    if (rate == null) return 0;
+    return Math.max(0, Math.min(100, rate));
+  }
+
+  function tickLeft(row) {
+    const info = evalRow(row);
+    if (info.N == null || info.nMin == null || info.N <= 0) return null;
+    return Math.max(0, Math.min(100, (info.nMin / info.N) * 100));
+  }
+
+  function cloneRows(rows) {
+    return rows.map((row) => ({ ...row }));
+  }
+
+  function readCache() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCache() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      updatedAt: state.updatedAt,
+      responses: Object.fromEntries(state.rows.map((row) => [String(row.id), row.responses])),
+      failed: state.failed,
+    }));
+  }
+
+  function applyCache(cache, snapshotAt) {
+    if (!cache || !cache.updatedAt || !cache.responses) return false;
+    const cacheTime = Date.parse(cache.updatedAt);
+    const snapTime = Date.parse(snapshotAt);
+    if (!Number.isFinite(cacheTime)) return false;
+    if (Number.isFinite(snapTime) && cacheTime <= snapTime) return false;
+    state.rows.forEach((row) => {
+      const cached = cache.responses[String(row.id)];
+      if (typeof cached === "number") row.responses = cached;
+    });
+    state.updatedAt = cache.updatedAt;
+    state.failed = cache.failed && typeof cache.failed === "object" ? cache.failed : {};
+    return true;
+  }
+
+  function schoolRows(school) {
+    return school === "all" ? state.rows : state.rows.filter((row) => row.school === school);
+  }
+
+  function schoolStats(school) {
+    const rows = schoolRows(school);
+    const info = aggregate(rows);
+    return {
+      responses: info.n,
+      active: info.N,
+      rate: info.N ? (info.n / info.N) * 100 : null,
+      representative: info.representative,
+    };
+  }
+
+  function matchesStatus(row) {
+    const info = evalRow(row);
+    if (state.status === "has") return row.responses > 0;
+    if (state.status === "zero") return row.responses === 0;
+    if (state.status === "not-rep") return info.N != null && !info.representative;
+    if (state.status === "rep") return info.representative;
+    return true;
+  }
+
+  function visibleRows() {
+    const q = state.query.trim().toLowerCase();
+    const schoolIndex = Object.fromEntries(state.data.schools.map((name, i) => [name, i]));
+    const rows = state.rows.filter((row) => {
+      if (state.school !== "all" && row.school !== state.school) return false;
+      if (!matchesStatus(row)) return false;
+      if (q && !`${row.label} ${row.school}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    rows.sort((a, b) => {
+      if (state.sort === "rate-desc" || state.sort === "rate-asc") {
+        const ra = rateOf(a);
+        const rb = rateOf(b);
+        if (ra == null && rb == null) return a.id - b.id;
+        if (ra == null) return 1;
+        if (rb == null) return -1;
+        return state.sort === "rate-desc" ? rb - ra || a.id - b.id : ra - rb || a.id - b.id;
+      }
+      if (state.sort === "shortage") {
+        const sa = evalRow(a).shortage;
+        const sb = evalRow(b).shortage;
+        if (sa == null && sb == null) return a.id - b.id;
+        if (sa == null) return 1;
+        if (sb == null) return -1;
+        return sa - sb || a.id - b.id;
+      }
+      if (state.sort === "responses-desc") return b.responses - a.responses || a.id - b.id;
+      if (state.sort === "students-desc") {
+        const sa = a.active == null ? -1 : a.active;
+        const sb = b.active == null ? -1 : b.active;
+        return sb - sa || a.id - b.id;
+      }
+      return (schoolIndex[a.school] - schoolIndex[b.school]) || a.id - b.id;
+    });
+    return rows;
+  }
+
+  function showSchoolSubtext() {
+    return state.school === "all" && state.sort !== "school";
+  }
+
+  function groupBySchool() {
+    return state.school === "all" && state.sort === "school";
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value).replaceAll("'", "&#39;");
+  }
+
+  function verdictLabel(info) {
+    if (info.verdict === "no-headcount") return "Нет численности";
+    if (info.verdict === "no-responses") return "Нет ответов";
+    if (info.verdict === "census") return "Ответили все";
+    if (info.verdict === "representative") return "Репрезентативна";
+    if (info.n === 1) return `Мало ответов · ещё ${info.shortage}`;
+    return `Недостаточно · ещё ${info.shortage}`;
+  }
+
+  function moeLabel(info) {
+    if (info.verdict === "no-headcount" || info.verdict === "no-responses") return "—";
+    if (info.n === 1 && info.N > 1) return "—";
+    return Stats.formatMoe(info.moe) || "—";
+  }
+
+  function tagsMarkup(row) {
+    const info = evalRow(row);
+    if (info.verdict === "no-headcount") return `<span class="tag">Нет численности</span>`;
+    if (info.verdict === "census") return `<span class="tag is-pass">Ответили все</span>`;
+    if (info.verdict === "representative") return `<span class="tag is-pass">Репрезентативна</span>`;
+    return "";
+  }
+
+  function countsText(row) {
+    const students = row.active == null ? "—" : formatInt(row.active);
+    return `${formatInt(row.responses)} / ${students}`;
+  }
+
+  function needText(row) {
+    const info = evalRow(row);
+    if (info.nMin == null) return "—";
+    return `нужно ${formatInt(info.nMin)}`;
+  }
+
+  function barMarkup(row) {
+    const tick = tickLeft(row);
+    const tickHtml = tick == null ? "" : `<span class="bar-tick" style="left:${tick}%"></span>`;
+    return `<span class="bar" aria-hidden="true"><span class="bar-fill" style="width:${barWidth(row)}%"></span>${tickHtml}</span>`;
+  }
+
+  function verdictMarkup(row) {
+    const info = evalRow(row);
+    const rate = rateOf(row);
+    const muted = info.verdict === "no-responses" || info.verdict === "no-headcount" ? " is-muted" : "";
+    return `
+      <span class="verdict-block">
+        <span class="pct">${formatPct(rate)} · ${escapeHtml(moeLabel(info))}</span>
+        <span class="verdict${muted}">${escapeHtml(verdictLabel(info))}</span>
+      </span>
+    `;
+  }
+
+  function rowMarkup(row) {
+    const school = showSchoolSubtext() ? `<span class="row-school">${escapeHtml(row.school)}</span>` : "";
+    return `
+      <a class="row" data-id="${row.id}" href="${escapeAttr(row.results_url)}" target="_blank" rel="noopener">
+        <span class="row-name">${escapeHtml(row.label)}${tagsMarkup(row)}${school}</span>
+        <span class="row-counts">${countsText(row)}<span class="need">${needText(row)}</span></span>
+        ${barMarkup(row)}
+        ${verdictMarkup(row)}
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+    `;
+  }
+
+  function skeletonMarkup() {
+    return Array.from({ length: SKELETON_ROWS }, () => `
+      <div class="skel-row" aria-hidden="true">
+        <span class="skel-name-wrap"><span class="skel skel-name"></span></span>
+        <span class="skel skel-num"></span>
+        <span class="skel-rate-wrap"><span class="skel skel-rate"></span></span>
+        <span class="skel skel-rate"></span>
+        <span></span>
+      </div>
+    `).join("");
+  }
+
+  function verdictShort(info) {
+    if (info.verdict === "no-headcount") return "нет численности";
+    if (info.verdict === "no-responses") return "нет ответов";
+    if (info.verdict === "census") return "ответили все";
+    if (info.verdict === "representative") return "хватает ответов";
+    if (info.n === 1) return "мало ответов";
+    return "недостаточно";
+  }
+
+  function renderSummary() {
+    if (!state.rows.length) {
+      els.summaryMain.textContent = "— / — · —";
+      els.summaryVerdict.textContent = "—";
+      return;
+    }
+    const info = aggregate(state.rows);
+    const known = state.rows.filter((row) => row.active != null);
+    const passed = known.filter((row) => evalRow(row).representative).length;
+    const rate = info.N ? (info.n / info.N) * 100 : null;
+    els.summaryMain.textContent = `${formatInt(info.n)} / ${formatInt(info.N || 0)} · ${formatPct(rate)}`;
+    const moe = info.n >= 2 ? moeLabel(info) : "—";
+    const need = info.nMin == null ? "—" : (info.shortage > 0 ? `ещё ${formatInt(info.shortage)}` : "порог пройден");
+    els.summaryVerdict.textContent = `${verdictShort(info)} · ${need} · ${moe} · хватает у ${formatInt(passed)} из ${formatInt(known.length)}`;
+  }
+
+  function schoolMetaText(stats) {
+    return `${formatInt(stats.responses)} · ${formatPct(stats.rate)}`;
+  }
+
+  function renderSchools() {
+    if (!state.data) {
+      els.pills.innerHTML = "";
+      return;
+    }
+    const items = [{ id: "all", name: "Все школы" }, ...state.data.schools.map((name) => ({ id: name, name }))];
+    els.pills.innerHTML = items.map((item) => {
+      const stats = schoolStats(item.id);
+      const active = state.school === item.id ? " is-active" : "";
+      const rep = stats.representative ? " is-rep" : "";
+      return `
+        <button type="button" class="school${active}${rep}" data-school="${escapeAttr(item.id)}">
+          ${escapeHtml(item.name)}<span class="school-meta">${schoolMetaText(stats)}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function patchSchools() {
+    [...els.pills.querySelectorAll("[data-school]")].forEach((button) => {
+      const stats = schoolStats(button.dataset.school);
+      const meta = button.querySelector(".school-meta");
+      if (meta) meta.textContent = schoolMetaText(stats);
+      button.classList.toggle("is-active", state.school === button.dataset.school);
+      button.classList.toggle("is-rep", stats.representative);
+    });
+  }
+
+  function renderList() {
+    if (!state.data) {
+      els.list.innerHTML = skeletonMarkup();
+      return;
+    }
+    const rows = visibleRows();
+    if (!rows.length) {
+      els.list.innerHTML = `<div class="empty">Ничего не найдено</div>`;
+      return;
+    }
+
+    if (!groupBySchool()) {
+      els.list.innerHTML = rows.map(rowMarkup).join("");
+      return;
+    }
+
+    const chunks = [];
+    let current = null;
+    rows.forEach((row) => {
+      if (row.school !== current) {
+        current = row.school;
+        chunks.push(`<h2 class="group-title">${escapeHtml(current)}</h2>`);
+      }
+      chunks.push(rowMarkup(row));
+    });
+    els.list.innerHTML = chunks.join("");
+  }
+
+  function patchRow(row) {
+    const node = els.list.querySelector(`.row[data-id="${row.id}"]`);
+    if (!node) return;
+    const counts = node.querySelector(".row-counts");
+    const fill = node.querySelector(".bar-fill");
+    const tick = node.querySelector(".bar-tick");
+    const verdict = node.querySelector(".verdict-block");
+    if (counts) counts.innerHTML = `${countsText(row)}<span class="need">${needText(row)}</span>`;
+    if (fill) fill.style.width = `${barWidth(row)}%`;
+    const left = tickLeft(row);
+    if (tick && left != null) tick.style.left = `${left}%`;
+    if (verdict) verdict.outerHTML = verdictMarkup(row);
+    const name = node.querySelector(".row-name");
+    if (name) {
+      const school = showSchoolSubtext() ? `<span class="row-school">${escapeHtml(row.school)}</span>` : "";
+      name.innerHTML = `${escapeHtml(row.label)}${tagsMarkup(row)}${school}`;
+    }
+  }
+
+  function patchVisibleRows() {
+    visibleRows().forEach(patchRow);
+  }
+
+  function renderStatus() {
+    els.updated.textContent = formatMoscow(state.updatedAt);
+    const failedCount = Object.keys(state.failed).length;
+    if (failedCount) {
+      els.statusLine.hidden = false;
+      els.statusLine.textContent = `Не обновлено: ${failedCount}`;
+    } else {
+      els.statusLine.hidden = true;
+      els.statusLine.textContent = "";
+    }
+    if (state.refreshing) {
+      els.refresh.disabled = true;
+      els.refresh.textContent = `${state.refreshDone} / ${state.refreshTotal}`;
+    } else {
+      els.refresh.disabled = false;
+      els.refresh.textContent = "Обновить";
+    }
+  }
+
+  function render() {
+    renderSummary();
+    renderSchools();
+    renderList();
+    renderStatus();
+  }
+
+  function patchLive() {
+    renderSummary();
+    patchSchools();
+    patchVisibleRows();
+    renderStatus();
+  }
+
+  async function postJson(url, body) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  async function postForm(url, fields) {
+    const form = new FormData();
+    Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+    const response = await fetch(url, { method: "POST", body: form });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  async function fetchSurvey(survey) {
+    const auth = await postJson(AUTH_URL, { shareUrl: survey.linkId, surveyUrl: survey.slug });
+    if (!auth || auth.code !== 0 || !auth.surveyId || !auth.shareToken) {
+      throw new Error(auth && auth.message ? auth.message : "ошибка авторизации");
+    }
+
+    const list = await postForm(LIST_URL, {
+      survey: String(auth.surveyId),
+      shareToken: auth.shareToken,
+      page: "1",
+      limit: "500",
+    });
+    if (!list || list.code !== 0 || typeof list.count !== "number") {
+      throw new Error(list && list.message ? list.message : "ошибка списка ответов");
+    }
+
+    const countsByAnswer = {};
+    if (survey.selector) {
+      const stat = await postForm(STAT_URL, {
+        survey: String(auth.surveyId),
+        shareToken: auth.shareToken,
+        question: JSON.stringify([survey.selector.question_id]),
+        page: "1",
+        limit: "500",
+      });
+      if (!stat || stat.code !== 0) {
+        throw new Error(stat && stat.message ? stat.message : "ошибка статистики вопроса");
+      }
+      const block = Array.isArray(stat.stat) ? stat.stat.find((item) => item.id === survey.selector.question_id) || stat.stat[0] : null;
+      (block && block.responses ? block.responses : []).forEach((item) => {
+        countsByAnswer[item.ANSWER_ID] = item.CNT;
+      });
+    }
+
+    return { total: list.count, countsByAnswer };
+  }
+
+  async function mapPool(items, limit, worker) {
+    let index = 0;
+    const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (index < items.length) {
+        const current = index;
+        index += 1;
+        await worker(items[current], current);
+      }
+    });
+    await Promise.all(runners);
+  }
+
+  function applySurveyResult(survey, result) {
+    state.rows.forEach((row) => {
+      if (row.slug !== survey.slug) return;
+      row.responses = survey.selector ? (result.countsByAnswer[row.answer_id] || 0) : result.total;
+    });
+  }
+
+  async function refresh() {
+    if (state.refreshing || !state.data) return;
+    state.refreshing = true;
+    state.refreshDone = 0;
+    state.refreshTotal = state.data.surveys.length;
+    renderStatus();
+    const nextFailed = {};
+
+    await mapPool(state.data.surveys, CONCURRENCY, async (survey) => {
+      try {
+        const result = await fetchSurvey(survey);
+        applySurveyResult(survey, result);
+      } catch (error) {
+        nextFailed[survey.slug] = error && error.message ? error.message : "сеть недоступна";
+      } finally {
+        state.refreshDone += 1;
+        patchLive();
+      }
+    });
+
+    state.failed = nextFailed;
+    state.updatedAt = new Date().toISOString();
+    writeCache();
+    state.refreshing = false;
+    if (state.status !== "all" || state.query) renderList();
+    patchLive();
+  }
+
+  function closeTips() {
+    document.querySelectorAll(".help-tip").forEach((tip) => {
+      tip.hidden = true;
+    });
+    document.querySelectorAll(".help-btn").forEach((btn) => {
+      btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function placeTip(button, tip) {
+    tip.hidden = false;
+    const pad = 12;
+    const rect = button.getBoundingClientRect();
+    const width = Math.min(320, window.innerWidth - pad * 2);
+    tip.style.width = `${width}px`;
+    let left = rect.left;
+    if (left + width > window.innerWidth - pad) left = window.innerWidth - pad - width;
+    if (left < pad) left = pad;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${rect.bottom + 8}px`;
+    const tipRect = tip.getBoundingClientRect();
+    if (tipRect.bottom > window.innerHeight - pad) {
+      tip.style.top = `${Math.max(pad, rect.top - tipRect.height - 8)}px`;
+    }
+  }
+
+  function openTip(button) {
+    const tip = document.getElementById(button.dataset.tip);
+    if (!tip) return;
+    closeTips();
+    button.setAttribute("aria-expanded", "true");
+    placeTip(button, tip);
+  }
+
+  function bindHelp() {
+    document.querySelectorAll(".help-btn").forEach((button) => {
+      let openedByHover = false;
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (openedByHover) {
+          openedByHover = false;
+          openTip(button);
+          return;
+        }
+        const open = button.getAttribute("aria-expanded") === "true";
+        if (open) closeTips();
+        else openTip(button);
+      });
+      button.addEventListener("mouseenter", () => {
+        openedByHover = true;
+        openTip(button);
+      });
+    });
+    document.querySelectorAll(".help, .help-tip").forEach((wrap) => {
+      wrap.addEventListener("mouseleave", (event) => {
+        const next = event.relatedTarget;
+        if (next && (next.closest?.(".help") || next.closest?.(".help-tip"))) return;
+        closeTips();
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".help") && !event.target.closest(".help-tip")) closeTips();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeTips();
+    });
+    window.addEventListener("resize", closeTips);
+    window.addEventListener("scroll", closeTips, true);
+  }
+
+  function bind() {
+    els.refresh.addEventListener("click", refresh);
+    els.search.addEventListener("input", () => {
+      state.query = els.search.value;
+      renderList();
+    });
+    els.sort.addEventListener("change", () => {
+      state.sort = els.sort.value;
+      renderList();
+    });
+    els.preset.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-preset]");
+      if (!button) return;
+      state.preset = button.dataset.preset;
+      [...els.preset.querySelectorAll("[data-preset]")].forEach((item) => {
+        item.classList.toggle("is-active", item === button);
+      });
+      render();
+    });
+    bindHelp();
+    els.statusFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-status]");
+      if (!button) return;
+      state.status = button.dataset.status;
+      [...els.statusFilters.querySelectorAll("[data-status]")].forEach((chip) => {
+        chip.classList.toggle("is-active", chip === button);
+      });
+      renderList();
+    });
+    els.pills.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-school]");
+      if (!button) return;
+      state.school = button.dataset.school;
+      patchSchools();
+      renderList();
+    });
+  }
+
+  async function init() {
+    bind();
+    renderList();
+    renderStatus();
+    try {
+      const response = await fetch("data.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Нет данных");
+      const data = await response.json();
+      state.data = data;
+      state.rows = cloneRows(data.rows);
+      state.updatedAt = data.snapshot_at || data.generated_at;
+      state.refreshTotal = data.surveys.length;
+      applyCache(readCache(), data.snapshot_at);
+      render();
+    } catch (error) {
+      els.list.innerHTML = `<div class="empty">${escapeHtml(error && error.message ? error.message : "Нет данных")}</div>`;
+    }
+  }
+
+  init();
+})();

@@ -1,0 +1,1735 @@
+{
+  "generated_at": "2026-12-25 (Europe/Moscow)",
+  "snapshot_at": "2026-12-25T12:00:00+03:00",
+  "headcount_as_of": "16.11.2026",
+  "headcount_note": "Лист «Причины ВО 16.11» (скрытый), данные на 16.11.2026. active = набор − отчислены − академ.",
+  "representativeness_default": "90-10",
+  "representativeness_note": "По умолчанию 90% уверенности и допустимая ошибка ±10%.",
+  "schools": [
+    "Британка",
+    "МАРШ",
+    "МШК",
+    "МШМ",
+    "СКРИМ"
+  ],
+  "surveys": [
+    {
+      "slug": "menedjment-v-kreativnyh-industri",
+      "linkId": "mClC7S82HomMNMHTMZp1U",
+      "results_url": "https://menedjment-v-kreativnyh-industri.testograf.ru/results?linkId=mClC7S82HomMNMHTMZp1U",
+      "student_url": "https://menedjment-v-kreativnyh-industri.testograf.ru",
+      "survey_id": 724353,
+      "title": "Менеджмент и маркетинг в креативных индустриях (Цифровой маркетинг)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5724023,
+        "text": "Пожалуйста, выберите свой курс",
+        "options": [
+          {
+            "answer_id": 22581359,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22581360,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "predprinimatelstvo-i-prodyusirov",
+      "linkId": "Fcg6CWjzN90wGEPR9ZgXF",
+      "results_url": "https://predprinimatelstvo-i-prodyusirov.testograf.ru/results?linkId=Fcg6CWjzN90wGEPR9ZgXF",
+      "student_url": "https://predprinimatelstvo-i-prodyusirov.testograf.ru",
+      "survey_id": 724351,
+      "title": "Предпринимательство и продюсирование в креативных индустриях (1сем)",
+      "responses_total": 1,
+      "selector": {
+        "question_id": 5723962,
+        "text": "Пожалуйста, выберите курс обучения",
+        "options": [
+          {
+            "answer_id": 22581209,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22581210,
+            "label": "2 курс",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "upravlenie-reputaciey",
+      "linkId": "doyEJZ-1d1um-W3lj3YN",
+      "results_url": "https://upravlenie-reputaciey.testograf.ru/results?linkId=doyEJZ-1d1um-W3lj3YN",
+      "student_url": "https://upravlenie-reputaciey.testograf.ru",
+      "survey_id": 724378,
+      "title": "Стратегические коммуникации и управление репутацией в КИ",
+      "responses_total": 0,
+      "selector": null
+    },
+    {
+      "slug": "brend-menedjment-i-marketing-v-k",
+      "linkId": "lANgNMT0oEg4-C-IfuWUY",
+      "results_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru/results?linkId=lANgNMT0oEg4-C-IfuWUY",
+      "student_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru",
+      "survey_id": 724354,
+      "title": "Бренд-менеджмент и маркетинг в креативных индустриях (1сем)",
+      "responses_total": 4,
+      "selector": {
+        "question_id": 5721569,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22574851,
+            "label": "1 курс",
+            "count": 2
+          },
+          {
+            "answer_id": 22574852,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22578342,
+            "label": "3 курс",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "slug": "graficheskiy-dizayn-1sem",
+      "linkId": "srQemdd4us-vFwq-iVZsa",
+      "results_url": "https://graficheskiy-dizayn-1sem.testograf.ru/results?linkId=srQemdd4us-vFwq-iVZsa",
+      "student_url": "https://graficheskiy-dizayn-1sem.testograf.ru",
+      "survey_id": 724355,
+      "title": "Графический дизайн (1сем)",
+      "responses_total": 1,
+      "selector": {
+        "question_id": 5721624,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22582439,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22574923,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22574922,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22574924,
+            "label": "4 курс",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dizayn-i-arhitektura-interera-1s",
+      "linkId": "xvysKV5J4eDZxAYXhj0g",
+      "results_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru/results?linkId=xvysKV5J4eDZxAYXhj0g",
+      "student_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru",
+      "survey_id": 724356,
+      "title": "Дизайн и архитектура интерьера (1сем)",
+      "responses_total": 3,
+      "selector": {
+        "question_id": 5721703,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22582262,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22575021,
+            "label": "2 курс",
+            "count": 1
+          },
+          {
+            "answer_id": 22575020,
+            "label": "3 курс",
+            "count": 2
+          },
+          {
+            "answer_id": 22575022,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dizayn-odejdy-i-tekstilya-1sem",
+      "linkId": "PhBUU63rHgALlKE8nobre",
+      "results_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru/results?linkId=PhBUU63rHgALlKE8nobre",
+      "student_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru",
+      "survey_id": 724357,
+      "title": "Дизайн одежды и текстиля (1сем) (копия)",
+      "responses_total": 2,
+      "selector": {
+        "question_id": 5721782,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22578341,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22575118,
+            "label": "2 курс",
+            "count": 1
+          },
+          {
+            "answer_id": 22575117,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22575119,
+            "label": "4 курс",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "illyustraciya-1sem",
+      "linkId": "LwsN4kC-fNzdM-ecKHdWJ",
+      "results_url": "https://illyustraciya-1sem.testograf.ru/results?linkId=LwsN4kC-fNzdM-ecKHdWJ",
+      "student_url": "https://illyustraciya-1sem.testograf.ru",
+      "survey_id": 724359,
+      "title": "Иллюстрация (1сем)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5721889,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22578435,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22575266,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22575265,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22575267,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "promyshlennyy-dizayn-1sem",
+      "linkId": "EoTC3HqUKAslUf3GsG-OP",
+      "results_url": "https://promyshlennyy-dizayn-1sem.testograf.ru/results?linkId=EoTC3HqUKAslUf3GsG-OP",
+      "student_url": "https://promyshlennyy-dizayn-1sem.testograf.ru",
+      "survey_id": 724361,
+      "title": "Промышленный дизайн/Предметный дизайн (1сем)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5721972,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22578500,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576589,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576588,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576590,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "sovremennoe-iskusstvo-1sem",
+      "linkId": "D46ZuUp5Nn5RO0dS4pp08",
+      "results_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru/results?linkId=D46ZuUp5Nn5RO0dS4pp08",
+      "student_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru",
+      "survey_id": 724362,
+      "title": "Современное искусство (1сем)",
+      "responses_total": 1,
+      "selector": {
+        "question_id": 5722050,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22578550,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576682,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576681,
+            "label": "3 курс",
+            "count": 1
+          },
+          {
+            "answer_id": 22576683,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "razvitieKI",
+      "linkId": "GT9cZs0y-B8q3q-Mpb0jh",
+      "results_url": "https://razvitieKI.testograf.ru/results?linkId=GT9cZs0y-B8q3q-Mpb0jh",
+      "student_url": "https://razvitieki.testograf.ru/",
+      "survey_id": 724379,
+      "title": "Развитие креативных проектов",
+      "responses_total": 0,
+      "selector": null
+    },
+    {
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "survey_id": 724364,
+      "title": "Итоговый опрос Подготовительные программы",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5722142,
+        "text": "Пожалуйста, выберите программу, на которой вы обучаетесь",
+        "options": [
+          {
+            "answer_id": 22576855,
+            "label": "Вводный курс «Искусство, дизайн и архитектура»",
+            "count": 0
+          },
+          {
+            "answer_id": 22576856,
+            "label": "Подготовительный курс «Искусство и дизайн» (вечернее отделение)",
+            "count": 0
+          },
+          {
+            "answer_id": 22576857,
+            "label": "Подготовительный курс «Искусство и дизайн» (дневное отделение)",
+            "count": 0
+          },
+          {
+            "answer_id": 22576858,
+            "label": "Подготовительное отделение (МАРШ)",
+            "count": 0
+          },
+          {
+            "answer_id": 22576859,
+            "label": "Подготовительная программа Актерское мастерство",
+            "count": 0
+          },
+          {
+            "answer_id": 22576860,
+            "label": "Подготовительная программа Кинопроизводство",
+            "count": 0
+          },
+          {
+            "answer_id": 22576861,
+            "label": "Подготовительная программа 3D-графика: Игры, VFX, XR и виртуальное производство",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "arhitektura-i-gradostroitelstvo",
+      "linkId": "kakdhOqJVdJeg6bWlQsJb",
+      "results_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru/results?linkId=kakdhOqJVdJeg6bWlQsJb",
+      "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
+      "survey_id": 724365,
+      "title": "Архитектура и градостроительство (1сем) (копия)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5722171,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22576902,
+            "label": "Архитектура 1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22607517,
+            "label": "Градостроительство 1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576900,
+            "label": "Архитектура и градостроительство 2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576899,
+            "label": "Архитектура и градостроительство 3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576901,
+            "label": "Архитектура и градостроительство 4 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22576903,
+            "label": "Архитектура и градостроительство 5 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "proectireconstruct",
+      "linkId": "GRYsXOBMMnGZPYKq0-jE5",
+      "results_url": "https://proectireconstruct.testograf.ru/results?linkId=GRYsXOBMMnGZPYKq0-jE5",
+      "student_url": "https://proectireconstruct.testograf.ru",
+      "survey_id": 724751,
+      "title": "Архитектурное проектирование и реконструкция зданий (1 сем)",
+      "responses_total": 0,
+      "selector": null
+    },
+    {
+      "slug": "proektirovanie-zdaniy-i-gorodski",
+      "linkId": "gzlzF9EWui-kH2njE4vG6",
+      "results_url": "https://proektirovanie-zdaniy-i-gorodski.testograf.ru/results?linkId=gzlzF9EWui-kH2njE4vG6",
+      "student_url": "https://proektirovanie-zdaniy-i-gorodski.testograf.ru",
+      "survey_id": 724366,
+      "title": "Проектирование зданий и городских общественных пространств (1сем)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5722302,
+        "text": "Выберите курс, на котором вы обучаетесь",
+        "options": [
+          {
+            "answer_id": 22577103,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577104,
+            "label": "2 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "kinoproizvodstvo-1sem",
+      "linkId": "TzaX1LCuu5uScSWqzLZuR",
+      "results_url": "https://kinoproizvodstvo-1sem.testograf.ru/results?linkId=TzaX1LCuu5uScSWqzLZuR",
+      "student_url": "https://kinoproizvodstvo-1sem.testograf.ru",
+      "survey_id": 724367,
+      "title": "Кинопроизводство (1сем)",
+      "responses_total": 5,
+      "selector": {
+        "question_id": 5722357,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22577187,
+            "label": "1 курс",
+            "count": 5
+          },
+          {
+            "answer_id": 22577185,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577184,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577186,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "artist-dramaticheskogo-teatra",
+      "linkId": "yFjF66ETtsSMJ5tn6o5Rq",
+      "results_url": "https://artist-dramaticheskogo-teatra.testograf.ru/results?linkId=yFjF66ETtsSMJ5tn6o5Rq",
+      "student_url": "https://artist-dramaticheskogo-teatra.testograf.ru",
+      "survey_id": 724368,
+      "title": "Артист драматического театра и кино (1сем)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5723276,
+        "text": "Пожалуйста, выберите свой курс",
+        "options": [
+          {
+            "answer_id": 22578594,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22578595,
+            "label": "2 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "kompyuternaya-muzyka-i-aranjirov",
+      "linkId": "VSHdS5l1HUERquMYTt7TE",
+      "results_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru/results?linkId=VSHdS5l1HUERquMYTt7TE",
+      "student_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru",
+      "survey_id": 724370,
+      "title": "Компьютерная музыка и аранжировка (1сем)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5722489,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22577393,
+            "label": "1 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577391,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577390,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577392,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "animaciya-1sem",
+      "linkId": "gz2v1dP4U6l19nEMgDQJF",
+      "results_url": "https://animaciya-1sem.testograf.ru/results?linkId=gz2v1dP4U6l19nEMgDQJF",
+      "student_url": "https://animaciya-1sem.testograf.ru",
+      "survey_id": 724371,
+      "title": "Анимация (1сем)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5722595,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22577555,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22578631,
+            "label": "3 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "sozdanie-igr-1sem",
+      "linkId": "ElqyQu1MaXsMb9NR2ivbo",
+      "results_url": "https://sozdanie-igr-1sem.testograf.ru/results?linkId=ElqyQu1MaXsMb9NR2ivbo",
+      "student_url": "https://sozdanie-igr-1sem.testograf.ru",
+      "survey_id": 724373,
+      "title": "Создание игр (1сем)",
+      "responses_total": 0,
+      "selector": {
+        "question_id": 5722675,
+        "text": "Выберите курс своего обучения",
+        "options": [
+          {
+            "answer_id": 22577671,
+            "label": "2 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577670,
+            "label": "3 курс",
+            "count": 0
+          },
+          {
+            "answer_id": 22577672,
+            "label": "4 курс",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "slug": "Dvuhmer-grafika",
+      "linkId": "zDzZlKYrKzh47QSYHNypl",
+      "results_url": "https://Dvuhmer-grafika.testograf.ru/results?linkId=zDzZlKYrKzh47QSYHNypl",
+      "student_url": "https://Dvuhmer-grafika.testograf.ru",
+      "survey_id": 724382,
+      "title": "Двухмерная графика: анимация, концепт-арт, комиксы",
+      "responses_total": 0,
+      "selector": null
+    }
+  ],
+  "rows": [
+    {
+      "id": 3,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Менеджмент и маркетинг в креативных индустриях 3 курс (Цифровой маркетинг)",
+      "course": 3,
+      "slug": "menedjment-v-kreativnyh-industri",
+      "linkId": "mClC7S82HomMNMHTMZp1U",
+      "results_url": "https://menedjment-v-kreativnyh-industri.testograf.ru/results?linkId=mClC7S82HomMNMHTMZp1U",
+      "student_url": "https://menedjment-v-kreativnyh-industri.testograf.ru",
+      "answer_id": 22581359,
+      "responses": 0,
+      "active": 3,
+      "enrolled": 3,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 4,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Менеджмент и маркетинг в креативных индустриях (Цифровой маркетинг) 4 курс",
+      "course": 4,
+      "slug": "menedjment-v-kreativnyh-industri",
+      "linkId": "mClC7S82HomMNMHTMZp1U",
+      "results_url": "https://menedjment-v-kreativnyh-industri.testograf.ru/results?linkId=mClC7S82HomMNMHTMZp1U",
+      "student_url": "https://menedjment-v-kreativnyh-industri.testograf.ru",
+      "answer_id": 22581360,
+      "responses": 0,
+      "active": 9,
+      "enrolled": 9,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 5,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Продюсирование и предпринимательство в креативных индустриях 1 курс",
+      "course": 1,
+      "slug": "predprinimatelstvo-i-prodyusirov",
+      "linkId": "Fcg6CWjzN90wGEPR9ZgXF",
+      "results_url": "https://predprinimatelstvo-i-prodyusirov.testograf.ru/results?linkId=Fcg6CWjzN90wGEPR9ZgXF",
+      "student_url": "https://predprinimatelstvo-i-prodyusirov.testograf.ru",
+      "answer_id": 22581209,
+      "responses": 0,
+      "active": 3,
+      "enrolled": 3,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 6,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Продюсирование и предпринимательство в креативных индустриях 2 курс",
+      "course": 2,
+      "slug": "predprinimatelstvo-i-prodyusirov",
+      "linkId": "Fcg6CWjzN90wGEPR9ZgXF",
+      "results_url": "https://predprinimatelstvo-i-prodyusirov.testograf.ru/results?linkId=Fcg6CWjzN90wGEPR9ZgXF",
+      "student_url": "https://predprinimatelstvo-i-prodyusirov.testograf.ru",
+      "answer_id": 22581210,
+      "responses": 1,
+      "active": 6,
+      "enrolled": 7,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 7,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Стратегические коммуникации и управление репутацией в КИ 1 курс",
+      "course": 1,
+      "slug": "upravlenie-reputaciey",
+      "linkId": "doyEJZ-1d1um-W3lj3YN",
+      "results_url": "https://upravlenie-reputaciey.testograf.ru/results?linkId=doyEJZ-1d1um-W3lj3YN",
+      "student_url": "https://upravlenie-reputaciey.testograf.ru",
+      "answer_id": null,
+      "responses": 0,
+      "active": 5,
+      "enrolled": 5,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 8,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Бренд-менеджмент и маркетинг в креативных индустриях 1 курс",
+      "course": 1,
+      "slug": "brend-menedjment-i-marketing-v-k",
+      "linkId": "lANgNMT0oEg4-C-IfuWUY",
+      "results_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru/results?linkId=lANgNMT0oEg4-C-IfuWUY",
+      "student_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru",
+      "answer_id": 22574851,
+      "responses": 2,
+      "active": 18,
+      "enrolled": 18,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 9,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Бренд-менеджмент и маркетинг в креативных индустриях 2 курс",
+      "course": 2,
+      "slug": "brend-menedjment-i-marketing-v-k",
+      "linkId": "lANgNMT0oEg4-C-IfuWUY",
+      "results_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru/results?linkId=lANgNMT0oEg4-C-IfuWUY",
+      "student_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru",
+      "answer_id": 22574852,
+      "responses": 0,
+      "active": 24,
+      "enrolled": 24,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 10,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Бренд-менеджмент и маркетинг в креативных индустриях 3 курс",
+      "course": 3,
+      "slug": "brend-menedjment-i-marketing-v-k",
+      "linkId": "lANgNMT0oEg4-C-IfuWUY",
+      "results_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru/results?linkId=lANgNMT0oEg4-C-IfuWUY",
+      "student_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru",
+      "answer_id": 22578342,
+      "responses": 2,
+      "active": 20,
+      "enrolled": 21,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 11,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Графический и цифровой дизайн 1 курс",
+      "course": 1,
+      "slug": "graficheskiy-dizayn-1sem",
+      "linkId": "srQemdd4us-vFwq-iVZsa",
+      "results_url": "https://graficheskiy-dizayn-1sem.testograf.ru/results?linkId=srQemdd4us-vFwq-iVZsa",
+      "student_url": "https://graficheskiy-dizayn-1sem.testograf.ru",
+      "answer_id": 22582439,
+      "responses": 0,
+      "active": 28,
+      "enrolled": 28,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 12,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Графический дизайн 2 курс",
+      "course": 2,
+      "slug": "graficheskiy-dizayn-1sem",
+      "linkId": "srQemdd4us-vFwq-iVZsa",
+      "results_url": "https://graficheskiy-dizayn-1sem.testograf.ru/results?linkId=srQemdd4us-vFwq-iVZsa",
+      "student_url": "https://graficheskiy-dizayn-1sem.testograf.ru",
+      "answer_id": 22574923,
+      "responses": 0,
+      "active": 15,
+      "enrolled": 15,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 13,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Графический дизайн 3 курс",
+      "course": 3,
+      "slug": "graficheskiy-dizayn-1sem",
+      "linkId": "srQemdd4us-vFwq-iVZsa",
+      "results_url": "https://graficheskiy-dizayn-1sem.testograf.ru/results?linkId=srQemdd4us-vFwq-iVZsa",
+      "student_url": "https://graficheskiy-dizayn-1sem.testograf.ru",
+      "answer_id": 22574922,
+      "responses": 0,
+      "active": 11,
+      "enrolled": 12,
+      "expelled": 0,
+      "academic_leave": 1
+    },
+    {
+      "id": 14,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Графический дизайн 4 курс",
+      "course": 4,
+      "slug": "graficheskiy-dizayn-1sem",
+      "linkId": "srQemdd4us-vFwq-iVZsa",
+      "results_url": "https://graficheskiy-dizayn-1sem.testograf.ru/results?linkId=srQemdd4us-vFwq-iVZsa",
+      "student_url": "https://graficheskiy-dizayn-1sem.testograf.ru",
+      "answer_id": 22574924,
+      "responses": 1,
+      "active": 21,
+      "enrolled": 21,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 15,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн и архитектура интерьера 1 курс",
+      "course": 1,
+      "slug": "dizayn-i-arhitektura-interera-1s",
+      "linkId": "xvysKV5J4eDZxAYXhj0g",
+      "results_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru/results?linkId=xvysKV5J4eDZxAYXhj0g",
+      "student_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru",
+      "answer_id": 22582262,
+      "responses": 0,
+      "active": 12,
+      "enrolled": 12,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 16,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн и архитектура интерьера 2 курс",
+      "course": 2,
+      "slug": "dizayn-i-arhitektura-interera-1s",
+      "linkId": "xvysKV5J4eDZxAYXhj0g",
+      "results_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru/results?linkId=xvysKV5J4eDZxAYXhj0g",
+      "student_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru",
+      "answer_id": 22575021,
+      "responses": 1,
+      "active": 20,
+      "enrolled": 20,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 17,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн и архитектура интерьера 3 курс",
+      "course": 3,
+      "slug": "dizayn-i-arhitektura-interera-1s",
+      "linkId": "xvysKV5J4eDZxAYXhj0g",
+      "results_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru/results?linkId=xvysKV5J4eDZxAYXhj0g",
+      "student_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru",
+      "answer_id": 22575020,
+      "responses": 2,
+      "active": 15,
+      "enrolled": 15,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 18,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн и архитектура интерьера 4 курс",
+      "course": 4,
+      "slug": "dizayn-i-arhitektura-interera-1s",
+      "linkId": "xvysKV5J4eDZxAYXhj0g",
+      "results_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru/results?linkId=xvysKV5J4eDZxAYXhj0g",
+      "student_url": "https://dizayn-i-arhitektura-interera-1s.testograf.ru",
+      "answer_id": 22575022,
+      "responses": 0,
+      "active": 11,
+      "enrolled": 11,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 19,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн одежды и текстиля 1 курс",
+      "course": 1,
+      "slug": "dizayn-odejdy-i-tekstilya-1sem",
+      "linkId": "PhBUU63rHgALlKE8nobre",
+      "results_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru/results?linkId=PhBUU63rHgALlKE8nobre",
+      "student_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru",
+      "answer_id": 22578341,
+      "responses": 0,
+      "active": 24,
+      "enrolled": 27,
+      "expelled": 2,
+      "academic_leave": 1
+    },
+    {
+      "id": 20,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн одежды и текстиля 2 курс",
+      "course": 2,
+      "slug": "dizayn-odejdy-i-tekstilya-1sem",
+      "linkId": "PhBUU63rHgALlKE8nobre",
+      "results_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru/results?linkId=PhBUU63rHgALlKE8nobre",
+      "student_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru",
+      "answer_id": 22575118,
+      "responses": 1,
+      "active": 33,
+      "enrolled": 34,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 21,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн одежды и текстиля 3 курс",
+      "course": 3,
+      "slug": "dizayn-odejdy-i-tekstilya-1sem",
+      "linkId": "PhBUU63rHgALlKE8nobre",
+      "results_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru/results?linkId=PhBUU63rHgALlKE8nobre",
+      "student_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru",
+      "answer_id": 22575117,
+      "responses": 0,
+      "active": 17,
+      "enrolled": 17,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 22,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Дизайн одежды и текстиля 4 курс",
+      "course": 4,
+      "slug": "dizayn-odejdy-i-tekstilya-1sem",
+      "linkId": "PhBUU63rHgALlKE8nobre",
+      "results_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru/results?linkId=PhBUU63rHgALlKE8nobre",
+      "student_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru",
+      "answer_id": 22575119,
+      "responses": 1,
+      "active": 19,
+      "enrolled": 19,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 23,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Иллюстрация 1 курс",
+      "course": 1,
+      "slug": "illyustraciya-1sem",
+      "linkId": "LwsN4kC-fNzdM-ecKHdWJ",
+      "results_url": "https://illyustraciya-1sem.testograf.ru/results?linkId=LwsN4kC-fNzdM-ecKHdWJ",
+      "student_url": "https://illyustraciya-1sem.testograf.ru",
+      "answer_id": 22578435,
+      "responses": 0,
+      "active": 12,
+      "enrolled": 12,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 24,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Иллюстрация 2 курс",
+      "course": 2,
+      "slug": "illyustraciya-1sem",
+      "linkId": "LwsN4kC-fNzdM-ecKHdWJ",
+      "results_url": "https://illyustraciya-1sem.testograf.ru/results?linkId=LwsN4kC-fNzdM-ecKHdWJ",
+      "student_url": "https://illyustraciya-1sem.testograf.ru",
+      "answer_id": 22575266,
+      "responses": 0,
+      "active": 20,
+      "enrolled": 20,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 25,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Иллюстрация 3 курс",
+      "course": 3,
+      "slug": "illyustraciya-1sem",
+      "linkId": "LwsN4kC-fNzdM-ecKHdWJ",
+      "results_url": "https://illyustraciya-1sem.testograf.ru/results?linkId=LwsN4kC-fNzdM-ecKHdWJ",
+      "student_url": "https://illyustraciya-1sem.testograf.ru",
+      "answer_id": 22575265,
+      "responses": 0,
+      "active": 15,
+      "enrolled": 15,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 26,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Иллюстрация 4 курс",
+      "course": 4,
+      "slug": "illyustraciya-1sem",
+      "linkId": "LwsN4kC-fNzdM-ecKHdWJ",
+      "results_url": "https://illyustraciya-1sem.testograf.ru/results?linkId=LwsN4kC-fNzdM-ecKHdWJ",
+      "student_url": "https://illyustraciya-1sem.testograf.ru",
+      "answer_id": 22575267,
+      "responses": 0,
+      "active": 18,
+      "enrolled": 18,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 27,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Предметный дизайн 1 курс",
+      "course": 1,
+      "slug": "promyshlennyy-dizayn-1sem",
+      "linkId": "EoTC3HqUKAslUf3GsG-OP",
+      "results_url": "https://promyshlennyy-dizayn-1sem.testograf.ru/results?linkId=EoTC3HqUKAslUf3GsG-OP",
+      "student_url": "https://promyshlennyy-dizayn-1sem.testograf.ru",
+      "answer_id": 22578500,
+      "responses": 0,
+      "active": 10,
+      "enrolled": 10,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 28,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Промышленный дизайн 2 курс",
+      "course": 2,
+      "slug": "promyshlennyy-dizayn-1sem",
+      "linkId": "EoTC3HqUKAslUf3GsG-OP",
+      "results_url": "https://promyshlennyy-dizayn-1sem.testograf.ru/results?linkId=EoTC3HqUKAslUf3GsG-OP",
+      "student_url": "https://promyshlennyy-dizayn-1sem.testograf.ru",
+      "answer_id": 22576589,
+      "responses": 0,
+      "active": 14,
+      "enrolled": 14,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 29,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Промышленный дизайн 3 курс",
+      "course": 3,
+      "slug": "promyshlennyy-dizayn-1sem",
+      "linkId": "EoTC3HqUKAslUf3GsG-OP",
+      "results_url": "https://promyshlennyy-dizayn-1sem.testograf.ru/results?linkId=EoTC3HqUKAslUf3GsG-OP",
+      "student_url": "https://promyshlennyy-dizayn-1sem.testograf.ru",
+      "answer_id": 22576588,
+      "responses": 0,
+      "active": 10,
+      "enrolled": 10,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 30,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Промышленный дизайн 4 курс",
+      "course": 4,
+      "slug": "promyshlennyy-dizayn-1sem",
+      "linkId": "EoTC3HqUKAslUf3GsG-OP",
+      "results_url": "https://promyshlennyy-dizayn-1sem.testograf.ru/results?linkId=EoTC3HqUKAslUf3GsG-OP",
+      "student_url": "https://promyshlennyy-dizayn-1sem.testograf.ru",
+      "answer_id": 22576590,
+      "responses": 0,
+      "active": 6,
+      "enrolled": 6,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 31,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Современное искусство 1 курс",
+      "course": 1,
+      "slug": "sovremennoe-iskusstvo-1sem",
+      "linkId": "D46ZuUp5Nn5RO0dS4pp08",
+      "results_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru/results?linkId=D46ZuUp5Nn5RO0dS4pp08",
+      "student_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru",
+      "answer_id": 22578550,
+      "responses": 0,
+      "active": 11,
+      "enrolled": 11,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 32,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Современное искусство 2 курс",
+      "course": 2,
+      "slug": "sovremennoe-iskusstvo-1sem",
+      "linkId": "D46ZuUp5Nn5RO0dS4pp08",
+      "results_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru/results?linkId=D46ZuUp5Nn5RO0dS4pp08",
+      "student_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru",
+      "answer_id": 22576682,
+      "responses": 0,
+      "active": 7,
+      "enrolled": 8,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 33,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Современное искусство 3 курс",
+      "course": 3,
+      "slug": "sovremennoe-iskusstvo-1sem",
+      "linkId": "D46ZuUp5Nn5RO0dS4pp08",
+      "results_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru/results?linkId=D46ZuUp5Nn5RO0dS4pp08",
+      "student_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru",
+      "answer_id": 22576681,
+      "responses": 1,
+      "active": 16,
+      "enrolled": 17,
+      "expelled": 0,
+      "academic_leave": 1
+    },
+    {
+      "id": 34,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Современное искусство 4 курс",
+      "course": 4,
+      "slug": "sovremennoe-iskusstvo-1sem",
+      "linkId": "D46ZuUp5Nn5RO0dS4pp08",
+      "results_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru/results?linkId=D46ZuUp5Nn5RO0dS4pp08",
+      "student_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru",
+      "answer_id": 22576683,
+      "responses": 0,
+      "active": 5,
+      "enrolled": 5,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 35,
+      "school": "Британка",
+      "level": "ВО",
+      "label": "Развитие креативных проектов 2 курс",
+      "course": 2,
+      "slug": "razvitieKI",
+      "linkId": "GT9cZs0y-B8q3q-Mpb0jh",
+      "results_url": "https://razvitieKI.testograf.ru/results?linkId=GT9cZs0y-B8q3q-Mpb0jh",
+      "student_url": "https://razvitieki.testograf.ru/",
+      "answer_id": null,
+      "responses": 0,
+      "active": 8,
+      "enrolled": 8,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 37,
+      "school": "Британка",
+      "level": "Дополнительное образование",
+      "label": "Вводный курс «Искусство, дизайн и архитектура»",
+      "course": null,
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "answer_id": 22576855,
+      "responses": 0,
+      "active": 31,
+      "enrolled": 31,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 38,
+      "school": "Британка",
+      "level": "Дополнительное образование",
+      "label": "Подготовительный курс «Искусство и дизайн» (вечернее отделение)",
+      "course": null,
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "answer_id": 22576856,
+      "responses": 0,
+      "active": 26,
+      "enrolled": 27,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 39,
+      "school": "Британка",
+      "level": "Дополнительное образование",
+      "label": "Подготовительный курс «Искусство и дизайн» (дневное отделение)",
+      "course": null,
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "answer_id": 22576857,
+      "responses": 0,
+      "active": 14,
+      "enrolled": 14,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 41,
+      "school": "МАРШ",
+      "level": "ВО",
+      "label": "Градостроительство 1 курс",
+      "course": 1,
+      "slug": "arhitektura-i-gradostroitelstvo",
+      "linkId": "kakdhOqJVdJeg6bWlQsJb",
+      "results_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru/results?linkId=kakdhOqJVdJeg6bWlQsJb",
+      "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
+      "answer_id": 22607517,
+      "responses": 0,
+      "active": 5,
+      "enrolled": 5,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 42,
+      "school": "МАРШ",
+      "level": "ВО",
+      "label": "Архитектура 1 курс",
+      "course": 1,
+      "slug": "arhitektura-i-gradostroitelstvo",
+      "linkId": "kakdhOqJVdJeg6bWlQsJb",
+      "results_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru/results?linkId=kakdhOqJVdJeg6bWlQsJb",
+      "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
+      "answer_id": 22576902,
+      "responses": 0,
+      "active": 32,
+      "enrolled": 33,
+      "expelled": 0,
+      "academic_leave": 1
+    },
+    {
+      "id": 43,
+      "school": "МАРШ",
+      "level": "ВО",
+      "label": "Архитектура и градостроительство 2 курс",
+      "course": 2,
+      "slug": "arhitektura-i-gradostroitelstvo",
+      "linkId": "kakdhOqJVdJeg6bWlQsJb",
+      "results_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru/results?linkId=kakdhOqJVdJeg6bWlQsJb",
+      "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
+      "answer_id": 22576900,
+      "responses": 0,
+      "active": 27,
+      "enrolled": 27,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 44,
+      "school": "МАРШ",
+      "level": "ВО",
+      "label": "Архитектура и градостроительство 3 курс",
+      "course": 3,
+      "slug": "arhitektura-i-gradostroitelstvo",
+      "linkId": "kakdhOqJVdJeg6bWlQsJb",
+      "results_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru/results?linkId=kakdhOqJVdJeg6bWlQsJb",
+      "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
+      "answer_id": 22576899,
+      "responses": 0,
+      "active": 17,
+      "enrolled": 17,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 45,
+      "school": "МАРШ",
+      "level": "ВО",
+      "label": "Архитектура и градостроительство 4 курс",
+      "course": 4,
+      "slug": "arhitektura-i-gradostroitelstvo",
+      "linkId": "kakdhOqJVdJeg6bWlQsJb",
+      "results_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru/results?linkId=kakdhOqJVdJeg6bWlQsJb",
+      "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
+      "answer_id": 22576901,
+      "responses": 0,
+      "active": 16,
+      "enrolled": 18,
+      "expelled": 1,
+      "academic_leave": 1
+    },
+    {
+      "id": 46,
+      "school": "МАРШ",
+      "level": "ВО",
+      "label": "Архитектура и градостроительство 5 курс",
+      "course": 5,
+      "slug": "arhitektura-i-gradostroitelstvo",
+      "linkId": "kakdhOqJVdJeg6bWlQsJb",
+      "results_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru/results?linkId=kakdhOqJVdJeg6bWlQsJb",
+      "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
+      "answer_id": 22576903,
+      "responses": 0,
+      "active": 16,
+      "enrolled": 16,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 48,
+      "school": "МАРШ",
+      "level": "Магистратура",
+      "label": "Архитектурное проектирование и реконструкция зданий 1 курс",
+      "course": 1,
+      "slug": "proectireconstruct",
+      "linkId": "GRYsXOBMMnGZPYKq0-jE5",
+      "results_url": "https://proectireconstruct.testograf.ru/results?linkId=GRYsXOBMMnGZPYKq0-jE5",
+      "student_url": "https://proectireconstruct.testograf.ru",
+      "answer_id": null,
+      "responses": 0,
+      "active": 14,
+      "enrolled": 14,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 49,
+      "school": "МАРШ",
+      "level": "Магистратура",
+      "label": "Проектирование городских общественных пространств 1 курс",
+      "course": 1,
+      "slug": "proektirovanie-zdaniy-i-gorodski",
+      "linkId": "gzlzF9EWui-kH2njE4vG6",
+      "results_url": "https://proektirovanie-zdaniy-i-gorodski.testograf.ru/results?linkId=gzlzF9EWui-kH2njE4vG6",
+      "student_url": "https://proektirovanie-zdaniy-i-gorodski.testograf.ru",
+      "answer_id": 22577103,
+      "responses": 0,
+      "active": 7,
+      "enrolled": 8,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 50,
+      "school": "МАРШ",
+      "level": "Магистратура",
+      "label": "Проектирование городских общественных пространств2 курс",
+      "course": 2,
+      "slug": "proektirovanie-zdaniy-i-gorodski",
+      "linkId": "gzlzF9EWui-kH2njE4vG6",
+      "results_url": "https://proektirovanie-zdaniy-i-gorodski.testograf.ru/results?linkId=gzlzF9EWui-kH2njE4vG6",
+      "student_url": "https://proektirovanie-zdaniy-i-gorodski.testograf.ru",
+      "answer_id": 22577104,
+      "responses": 0,
+      "active": 16,
+      "enrolled": 17,
+      "expelled": 0,
+      "academic_leave": 1
+    },
+    {
+      "id": 52,
+      "school": "МАРШ",
+      "level": "Подготовительные курсы",
+      "label": "Подготовительное отделение (МАРШ)",
+      "course": null,
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "answer_id": 22576858,
+      "responses": 0,
+      "active": 28,
+      "enrolled": 29,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 54,
+      "school": "МШК",
+      "level": "ВО",
+      "label": "Кинопроизводство 1 курс",
+      "course": 1,
+      "slug": "kinoproizvodstvo-1sem",
+      "linkId": "TzaX1LCuu5uScSWqzLZuR",
+      "results_url": "https://kinoproizvodstvo-1sem.testograf.ru/results?linkId=TzaX1LCuu5uScSWqzLZuR",
+      "student_url": "https://kinoproizvodstvo-1sem.testograf.ru",
+      "answer_id": 22577187,
+      "responses": 5,
+      "active": 68,
+      "enrolled": 72,
+      "expelled": 3,
+      "academic_leave": 1
+    },
+    {
+      "id": 55,
+      "school": "МШК",
+      "level": "ВО",
+      "label": "Кинопроизводство 2 курс",
+      "course": 2,
+      "slug": "kinoproizvodstvo-1sem",
+      "linkId": "TzaX1LCuu5uScSWqzLZuR",
+      "results_url": "https://kinoproizvodstvo-1sem.testograf.ru/results?linkId=TzaX1LCuu5uScSWqzLZuR",
+      "student_url": "https://kinoproizvodstvo-1sem.testograf.ru",
+      "answer_id": 22577185,
+      "responses": 0,
+      "active": 60,
+      "enrolled": 60,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 56,
+      "school": "МШК",
+      "level": "ВО",
+      "label": "Кинопроизводство 3 курс",
+      "course": 3,
+      "slug": "kinoproizvodstvo-1sem",
+      "linkId": "TzaX1LCuu5uScSWqzLZuR",
+      "results_url": "https://kinoproizvodstvo-1sem.testograf.ru/results?linkId=TzaX1LCuu5uScSWqzLZuR",
+      "student_url": "https://kinoproizvodstvo-1sem.testograf.ru",
+      "answer_id": 22577184,
+      "responses": 0,
+      "active": 51,
+      "enrolled": 52,
+      "expelled": 0,
+      "academic_leave": 1
+    },
+    {
+      "id": 57,
+      "school": "МШК",
+      "level": "ВО",
+      "label": "Кинопроизводство 4 курс",
+      "course": 4,
+      "slug": "kinoproizvodstvo-1sem",
+      "linkId": "TzaX1LCuu5uScSWqzLZuR",
+      "results_url": "https://kinoproizvodstvo-1sem.testograf.ru/results?linkId=TzaX1LCuu5uScSWqzLZuR",
+      "student_url": "https://kinoproizvodstvo-1sem.testograf.ru",
+      "answer_id": 22577186,
+      "responses": 0,
+      "active": 28,
+      "enrolled": 28,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 58,
+      "school": "МШК",
+      "level": "ВО",
+      "label": "Артист драматического театра и кино 1 курс",
+      "course": 1,
+      "slug": "artist-dramaticheskogo-teatra",
+      "linkId": "yFjF66ETtsSMJ5tn6o5Rq",
+      "results_url": "https://artist-dramaticheskogo-teatra.testograf.ru/results?linkId=yFjF66ETtsSMJ5tn6o5Rq",
+      "student_url": "https://artist-dramaticheskogo-teatra.testograf.ru",
+      "answer_id": 22578594,
+      "responses": 0,
+      "active": 32,
+      "enrolled": 33,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 59,
+      "school": "МШК",
+      "level": "ВО",
+      "label": "Артист драматического театра и кино 2 курс",
+      "course": 2,
+      "slug": "artist-dramaticheskogo-teatra",
+      "linkId": "yFjF66ETtsSMJ5tn6o5Rq",
+      "results_url": "https://artist-dramaticheskogo-teatra.testograf.ru/results?linkId=yFjF66ETtsSMJ5tn6o5Rq",
+      "student_url": "https://artist-dramaticheskogo-teatra.testograf.ru",
+      "answer_id": 22578595,
+      "responses": 0,
+      "active": 7,
+      "enrolled": 7,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 61,
+      "school": "МШК",
+      "level": "Подготовительные курсы",
+      "label": "Подготовительная программа Актерское мастерство",
+      "course": null,
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "answer_id": 22576859,
+      "responses": 0,
+      "active": 13,
+      "enrolled": 13,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 62,
+      "school": "МШК",
+      "level": "Подготовительные курсы",
+      "label": "Подготовительная программа Кинопроизводство",
+      "course": null,
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "answer_id": 22576860,
+      "responses": 0,
+      "active": 18,
+      "enrolled": 18,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 64,
+      "school": "МШМ",
+      "level": "ВО",
+      "label": "Компьютерная музыка и аранжировка 1 курс",
+      "course": 1,
+      "slug": "kompyuternaya-muzyka-i-aranjirov",
+      "linkId": "VSHdS5l1HUERquMYTt7TE",
+      "results_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru/results?linkId=VSHdS5l1HUERquMYTt7TE",
+      "student_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru",
+      "answer_id": 22577393,
+      "responses": 0,
+      "active": 1,
+      "enrolled": 1,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 65,
+      "school": "МШМ",
+      "level": "ВО",
+      "label": "Компьютерная музыка и аранжировка 2 курс",
+      "course": 2,
+      "slug": "kompyuternaya-muzyka-i-aranjirov",
+      "linkId": "VSHdS5l1HUERquMYTt7TE",
+      "results_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru/results?linkId=VSHdS5l1HUERquMYTt7TE",
+      "student_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru",
+      "answer_id": 22577391,
+      "responses": 0,
+      "active": 25,
+      "enrolled": 25,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 66,
+      "school": "МШМ",
+      "level": "ВО",
+      "label": "Компьютерная музыка и аранжировка 3 курс",
+      "course": 3,
+      "slug": "kompyuternaya-muzyka-i-aranjirov",
+      "linkId": "VSHdS5l1HUERquMYTt7TE",
+      "results_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru/results?linkId=VSHdS5l1HUERquMYTt7TE",
+      "student_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru",
+      "answer_id": 22577390,
+      "responses": 0,
+      "active": 15,
+      "enrolled": 16,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 67,
+      "school": "МШМ",
+      "level": "ВО",
+      "label": "Компьютерная музыка и аранжировка 4 курс",
+      "course": 4,
+      "slug": "kompyuternaya-muzyka-i-aranjirov",
+      "linkId": "VSHdS5l1HUERquMYTt7TE",
+      "results_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru/results?linkId=VSHdS5l1HUERquMYTt7TE",
+      "student_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru",
+      "answer_id": 22577392,
+      "responses": 0,
+      "active": 20,
+      "enrolled": 20,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 69,
+      "school": "СКРИМ",
+      "level": "ВО",
+      "label": "Анимация 2 курс",
+      "course": 2,
+      "slug": "animaciya-1sem",
+      "linkId": "gz2v1dP4U6l19nEMgDQJF",
+      "results_url": "https://animaciya-1sem.testograf.ru/results?linkId=gz2v1dP4U6l19nEMgDQJF",
+      "student_url": "https://animaciya-1sem.testograf.ru",
+      "answer_id": 22577555,
+      "responses": 0,
+      "active": 10,
+      "enrolled": 10,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 70,
+      "school": "СКРИМ",
+      "level": "ВО",
+      "label": "Анимация 3 курс",
+      "course": 3,
+      "slug": "animaciya-1sem",
+      "linkId": "gz2v1dP4U6l19nEMgDQJF",
+      "results_url": "https://animaciya-1sem.testograf.ru/results?linkId=gz2v1dP4U6l19nEMgDQJF",
+      "student_url": "https://animaciya-1sem.testograf.ru",
+      "answer_id": 22578631,
+      "responses": 0,
+      "active": 10,
+      "enrolled": 10,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 71,
+      "school": "СКРИМ",
+      "level": "ВО",
+      "label": "Создание игр 2 курс",
+      "course": 2,
+      "slug": "sozdanie-igr-1sem",
+      "linkId": "ElqyQu1MaXsMb9NR2ivbo",
+      "results_url": "https://sozdanie-igr-1sem.testograf.ru/results?linkId=ElqyQu1MaXsMb9NR2ivbo",
+      "student_url": "https://sozdanie-igr-1sem.testograf.ru",
+      "answer_id": 22577671,
+      "responses": 0,
+      "active": 8,
+      "enrolled": 8,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 72,
+      "school": "СКРИМ",
+      "level": "ВО",
+      "label": "Создание игр 3 курс",
+      "course": 3,
+      "slug": "sozdanie-igr-1sem",
+      "linkId": "ElqyQu1MaXsMb9NR2ivbo",
+      "results_url": "https://sozdanie-igr-1sem.testograf.ru/results?linkId=ElqyQu1MaXsMb9NR2ivbo",
+      "student_url": "https://sozdanie-igr-1sem.testograf.ru",
+      "answer_id": 22577670,
+      "responses": 0,
+      "active": 11,
+      "enrolled": 12,
+      "expelled": 0,
+      "academic_leave": 1
+    },
+    {
+      "id": 73,
+      "school": "СКРИМ",
+      "level": "ВО",
+      "label": "Создание игр 4 курс",
+      "course": 4,
+      "slug": "sozdanie-igr-1sem",
+      "linkId": "ElqyQu1MaXsMb9NR2ivbo",
+      "results_url": "https://sozdanie-igr-1sem.testograf.ru/results?linkId=ElqyQu1MaXsMb9NR2ivbo",
+      "student_url": "https://sozdanie-igr-1sem.testograf.ru",
+      "answer_id": 22577672,
+      "responses": 0,
+      "active": 15,
+      "enrolled": 15,
+      "expelled": 0,
+      "academic_leave": 0
+    },
+    {
+      "id": 74,
+      "school": "СКРИМ",
+      "level": "ВО",
+      "label": "Двухмерная графика: анимация, концепт-арт, комиксы 1 курс",
+      "course": 1,
+      "slug": "Dvuhmer-grafika",
+      "linkId": "zDzZlKYrKzh47QSYHNypl",
+      "results_url": "https://Dvuhmer-grafika.testograf.ru/results?linkId=zDzZlKYrKzh47QSYHNypl",
+      "student_url": "https://Dvuhmer-grafika.testograf.ru",
+      "answer_id": null,
+      "responses": 0,
+      "active": 23,
+      "enrolled": 24,
+      "expelled": 1,
+      "academic_leave": 0
+    },
+    {
+      "id": 76,
+      "school": "СКРИМ",
+      "level": "Подготовительные курсы",
+      "label": "Подготовительная программа 3D-графика: Игры, VFX, XR и виртуальное производство",
+      "course": null,
+      "slug": "itogovyy-opros-podgotovitelnye",
+      "linkId": "D44dId3RDxLLgeTU-8v0z",
+      "results_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru/results?linkId=D44dId3RDxLLgeTU-8v0z",
+      "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
+      "answer_id": 22576861,
+      "responses": 0,
+      "active": null,
+      "enrolled": null,
+      "expelled": null,
+      "academic_leave": null
+    }
+  ],
+  "headcounts_not_in_vo_links": [
+    {
+      "school": "МШМ",
+      "program": "53.03.06 Музыкознание и музыкально-прикладное искусство, Современная музыка",
+      "course_label": "1-й курс",
+      "course": 1,
+      "active": 36,
+      "enrolled": 36,
+      "note": "Нет ссылки на опрос"
+    }
+  ]
+}

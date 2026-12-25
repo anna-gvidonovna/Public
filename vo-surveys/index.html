@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Опросы ВО</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Опросы ВО</h1>
+      <div class="summary" id="summary">
+        <p class="summary-main" id="summary-main">— / — · —</p>
+        <p class="summary-verdict">
+          <span id="summary-verdict">—</span>
+          <span class="help">
+            <button type="button" class="help-btn" aria-label="Что значит итог по ответам" aria-expanded="false" data-tip="tip-verdict">?</button>
+          </span>
+        </p>
+      </div>
+      <p class="updated" id="updated-at">—</p>
+      <button type="button" class="btn-refresh" id="btn-refresh">Обновить</button>
+    </header>
+
+    <p class="status-line" id="status-line" hidden></p>
+
+    <div class="filters">
+      <div class="schools" id="school-pills" role="group" aria-label="Школы"></div>
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr-only">Поиск</span>
+          <input type="search" id="search" placeholder="Поиск" autocomplete="off">
+        </label>
+        <div class="status-filters" id="status-filters" role="group" aria-label="Итог">
+          <button type="button" class="chip is-active" data-status="all">Все</button>
+          <button type="button" class="chip" data-status="has">Есть ответы</button>
+          <button type="button" class="chip" data-status="zero">0 ответов</button>
+          <button type="button" class="chip" data-status="not-rep">Недостаточно</button>
+          <button type="button" class="chip" data-status="rep">Хватает ответов</button>
+        </div>
+        <div class="preset" role="group" aria-label="Уверенность">
+          <span class="preset-label">Уверенность</span>
+          <button type="button" class="preset-btn" data-preset="80-10">80%</button>
+          <button type="button" class="preset-btn is-active" data-preset="90-10">90%</button>
+          <button type="button" class="preset-btn" data-preset="95-10">95%</button>
+          <span class="help">
+            <button type="button" class="help-btn" aria-label="Что значит уверенность" aria-expanded="false" data-tip="tip-confidence">?</button>
+          </span>
+        </div>
+        <label class="sort">
+          <span class="sr-only">Сортировка</span>
+          <select id="sort">
+            <option value="school">По школе</option>
+            <option value="rate-desc">Отвечаемость ↓</option>
+            <option value="rate-asc">Отвечаемость ↑</option>
+            <option value="shortage">Сколько ещё нужно</option>
+            <option value="responses-desc">Ответы</option>
+            <option value="students-desc">Студенты</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="cols">
+      <span>Программа</span>
+      <span>Ответы</span>
+      <span>Доля</span>
+      <span class="cols-verdict">
+        Итог
+        <span class="help">
+          <button type="button" class="help-btn" aria-label="Что значит итог" aria-expanded="false" data-tip="tip-verdict">?</button>
+        </span>
+      </span>
+      <span></span>
+    </div>
+
+    <section class="list" id="list" aria-label="Программы"></section>
+
+    <footer class="footer">
+      <p>Численность на 16.11.2026 · без ссылки на опрос: Современная музыка (МШМ, 1 курс, 36)</p>
+      <details class="method">
+        <summary>Как это считается</summary>
+        <p>Чтобы делать выводы по всей группе, нужна не просто «какая-то доля» ответов. В маленькой группе почти каждый студент влияет на картину, поэтому ответить должна большая часть. В большой группе достаточно меньшей доли.</p>
+        <p>Уверенность 80%, 90% или 95% показывает, насколько можно опираться на результат. Погрешность ±10% значит: реальное мнение группы почти наверняка отличается от ответивших не больше чем на 10 процентных пунктов. 80% — мягче, 95% — строже. По умолчанию стоит 90%.</p>
+        <p>«Нужно K» — сколько ответов не хватает до этого порога. Если ответили все, ошибка равна нулю.</p>
+      </details>
+    </footer>
+  </div>
+
+  <div class="help-tip" id="tip-confidence" role="tooltip" hidden>
+    Насколько можно доверять результатам опроса. При 90% и ±10% реальное мнение группы почти наверняка отличается от результатов опроса не больше чем на 10 процентных пунктов. 80% — мягче, 95% — строже.
+  </div>
+  <div class="help-tip" id="tip-verdict" role="tooltip" hidden>
+    Хватает ли ответов, чтобы делать выводы по всей группе. Чем меньше группа, тем большая доля студентов должна ответить.
+  </div>
+
+  <script src="stats.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
