@@ -1,8 +1,8 @@
 {
   "generated_at": "2026-12-25 (Europe/Moscow)",
   "snapshot_at": "2026-12-25T12:00:00+03:00",
-  "headcount_as_of": "16.11.2026",
-  "headcount_note": "Лист «Причины ВО 16.11» (скрытый), данные на 16.11.2026. active = набор − отчислены − академ.",
+  "headcount_as_of": "25.12.2026",
+  "headcount_note": "Официальный контингент студентов на 25.12.2026. active = «Обучается» + «Академический отпуск»; отчисленные, отказавшиеся, незачисленные и дубликаты исключены.",
   "representativeness_default": "90-10",
   "representativeness_note": "По умолчанию 90% уверенности и допустимая ошибка ±10%.",
   "schools": [
@@ -678,7 +678,7 @@
       "student_url": "https://predprinimatelstvo-i-prodyusirov.testograf.ru",
       "answer_id": 22581210,
       "responses": 1,
-      "active": 6,
+      "active": 4,
       "enrolled": 7,
       "expelled": 1,
       "academic_leave": 0
@@ -729,7 +729,7 @@
       "student_url": "https://brend-menedjment-i-marketing-v-k.testograf.ru",
       "answer_id": 22574852,
       "responses": 0,
-      "active": 24,
+      "active": 25,
       "enrolled": 24,
       "expelled": 0,
       "academic_leave": 0
@@ -797,7 +797,7 @@
       "student_url": "https://graficheskiy-dizayn-1sem.testograf.ru",
       "answer_id": 22574922,
       "responses": 0,
-      "active": 11,
+      "active": 12,
       "enrolled": 12,
       "expelled": 0,
       "academic_leave": 1
@@ -899,7 +899,7 @@
       "student_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru",
       "answer_id": 22578341,
       "responses": 0,
-      "active": 24,
+      "active": 26,
       "enrolled": 27,
       "expelled": 2,
       "academic_leave": 1
@@ -916,7 +916,7 @@
       "student_url": "https://dizayn-odejdy-i-tekstilya-1sem.testograf.ru",
       "answer_id": 22575118,
       "responses": 1,
-      "active": 33,
+      "active": 32,
       "enrolled": 34,
       "expelled": 1,
       "academic_leave": 0
@@ -1137,7 +1137,7 @@
       "student_url": "https://sovremennoe-iskusstvo-1sem.testograf.ru",
       "answer_id": 22576681,
       "responses": 1,
-      "active": 16,
+      "active": 17,
       "enrolled": 17,
       "expelled": 0,
       "academic_leave": 1
@@ -1188,7 +1188,7 @@
       "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
       "answer_id": 22576855,
       "responses": 0,
-      "active": 31,
+      "active": 30,
       "enrolled": 31,
       "expelled": 0,
       "academic_leave": 0
@@ -1205,7 +1205,7 @@
       "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
       "answer_id": 22576856,
       "responses": 0,
-      "active": 26,
+      "active": 24,
       "enrolled": 27,
       "expelled": 1,
       "academic_leave": 0
@@ -1222,7 +1222,7 @@
       "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
       "answer_id": 22576857,
       "responses": 0,
-      "active": 14,
+      "active": 13,
       "enrolled": 14,
       "expelled": 0,
       "academic_leave": 0
@@ -1256,7 +1256,7 @@
       "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
       "answer_id": 22576902,
       "responses": 0,
-      "active": 32,
+      "active": 33,
       "enrolled": 33,
       "expelled": 0,
       "academic_leave": 1
@@ -1307,7 +1307,7 @@
       "student_url": "https://arhitektura-i-gradostroitelstvo.testograf.ru",
       "answer_id": 22576901,
       "responses": 0,
-      "active": 16,
+      "active": 17,
       "enrolled": 18,
       "expelled": 1,
       "academic_leave": 1
@@ -1375,7 +1375,7 @@
       "student_url": "https://proektirovanie-zdaniy-i-gorodski.testograf.ru",
       "answer_id": 22577104,
       "responses": 0,
-      "active": 16,
+      "active": 17,
       "enrolled": 17,
       "expelled": 0,
       "academic_leave": 1
@@ -1392,7 +1392,7 @@
       "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
       "answer_id": 22576858,
       "responses": 0,
-      "active": 28,
+      "active": 27,
       "enrolled": 29,
       "expelled": 1,
       "academic_leave": 0
@@ -1409,7 +1409,7 @@
       "student_url": "https://kinoproizvodstvo-1sem.testograf.ru",
       "answer_id": 22577187,
       "responses": 5,
-      "active": 68,
+      "active": 69,
       "enrolled": 72,
       "expelled": 3,
       "academic_leave": 1
@@ -1443,7 +1443,7 @@
       "student_url": "https://kinoproizvodstvo-1sem.testograf.ru",
       "answer_id": 22577184,
       "responses": 0,
-      "active": 51,
+      "active": 52,
       "enrolled": 52,
       "expelled": 0,
       "academic_leave": 1
@@ -1494,7 +1494,7 @@
       "student_url": "https://artist-dramaticheskogo-teatra.testograf.ru",
       "answer_id": 22578595,
       "responses": 0,
-      "active": 7,
+      "active": 13,
       "enrolled": 7,
       "expelled": 0,
       "academic_leave": 0
@@ -1511,7 +1511,7 @@
       "student_url": "https://itogovyy-opros-podgotovitelnye.testograf.ru",
       "answer_id": 22576859,
       "responses": 0,
-      "active": 13,
+      "active": 12,
       "enrolled": 13,
       "expelled": 0,
       "academic_leave": 0
@@ -1545,7 +1545,7 @@
       "student_url": "https://kompyuternaya-muzyka-i-aranjirov.testograf.ru",
       "answer_id": 22577393,
       "responses": 0,
-      "active": 1,
+      "active": 38,
       "enrolled": 1,
       "expelled": 0,
       "academic_leave": 0
@@ -1664,7 +1664,7 @@
       "student_url": "https://sozdanie-igr-1sem.testograf.ru",
       "answer_id": 22577670,
       "responses": 0,
-      "active": 11,
+      "active": 12,
       "enrolled": 12,
       "expelled": 0,
       "academic_leave": 1
