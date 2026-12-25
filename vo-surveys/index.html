@@ -14,7 +14,10 @@
   <div class="page">
     <header class="header">
       <h1>Опросы ВО</h1>
-      <p class="summary" id="summary">— / — · —</p>
+      <div class="summary" id="summary">
+        <p class="summary-main" id="summary-main">— / — · —</p>
+        <p class="summary-verdict" id="summary-verdict">—</p>
+      </div>
       <p class="updated" id="updated-at">—</p>
       <button type="button" class="btn-refresh" id="btn-refresh">Обновить</button>
     </header>
@@ -28,19 +31,28 @@
           <span class="sr-only">Поиск</span>
           <input type="search" id="search" placeholder="Поиск" autocomplete="off">
         </label>
-        <div class="status-filters" id="status-filters" role="group" aria-label="Отвечаемость">
+        <div class="status-filters" id="status-filters" role="group" aria-label="Вердикт">
           <button type="button" class="chip is-active" data-status="all">Все</button>
           <button type="button" class="chip" data-status="has">Есть ответы</button>
           <button type="button" class="chip" data-status="zero">0 ответов</button>
-          <button type="button" class="chip" data-status="below">&lt; 30%</button>
-          <button type="button" class="chip" data-status="above">≥ 30%</button>
+          <button type="button" class="chip" data-status="not-rep">Не репрезентативна</button>
+          <button type="button" class="chip" data-status="rep">Репрезентативна</button>
         </div>
+        <label class="preset">
+          <span class="sr-only">Точность</span>
+          <select id="preset">
+            <option value="95-10" selected>95% / ±10%</option>
+            <option value="95-5">95% / ±5%</option>
+            <option value="90-10">90% / ±10%</option>
+          </select>
+        </label>
         <label class="sort">
           <span class="sr-only">Сортировка</span>
           <select id="sort">
             <option value="school">По школе</option>
             <option value="rate-desc">Отвечаемость ↓</option>
             <option value="rate-asc">Отвечаемость ↑</option>
+            <option value="shortage">До выборки</option>
             <option value="responses-desc">Ответы</option>
             <option value="students-desc">Студенты</option>
           </select>
@@ -51,15 +63,24 @@
     <div class="cols" aria-hidden="true">
       <span>Программа</span>
       <span>Ответы</span>
-      <span>Студенты</span>
-      <span>Отвечаемость</span>
+      <span>Выборка</span>
+      <span>Вердикт</span>
       <span></span>
     </div>
 
     <section class="list" id="list" aria-label="Программы"></section>
 
-    <footer class="footer">Численность на 16.11.2026 · без ссылки на опрос: Современная музыка (МШМ, 1 курс, 36)</footer>
+    <footer class="footer">
+      <p>Численность на 16.11.2026 · без ссылки на опрос: Современная музыка (МШМ, 1 курс, 36)</p>
+      <details class="method">
+        <summary>Методика расчёта</summary>
+        <p>Минимальная выборка считается по формуле Кокрена с поправкой на конечную совокупность и худшим случаем p = 0,5. Для малых групп критическое значение берётся по распределению Стьюдента с df = n − 1.</p>
+        <p>n₀ = z² · 0,25 / e², затем n = n₀ / (1 + (n₀ − 1) / N). Итоговое n<sub>min</sub> — наименьшее целое n, при котором t · √(0,25 / n · (N − n) / (N − 1)) ≤ e.</p>
+        <p>По умолчанию стоит 95% / ±10%: для групп N = 10–40 порог ±5% почти всегда требует сплошного охвата. Если n = N, погрешность равна 0%.</p>
+      </details>
+    </footer>
   </div>
+  <script src="stats.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

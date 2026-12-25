@@ -4,8 +4,8 @@
   const LIST_URL = "https://core.testograf.ru/core/v1/list/response";
   const STAT_URL = "https://core.testograf.ru/core/v1/get/stat_question";
   const CONCURRENCY = 5;
-  const TARGET = 30;
   const SKELETON_ROWS = 12;
+  const Stats = window.VoStats;
 
   const state = {
     data: null,
@@ -14,6 +14,7 @@
     status: "all",
     query: "",
     sort: "school",
+    preset: "95-10",
     updatedAt: null,
     failed: {},
     refreshing: false,
@@ -24,14 +25,20 @@
   const els = {
     refresh: document.getElementById("btn-refresh"),
     updated: document.getElementById("updated-at"),
-    summary: document.getElementById("summary"),
+    summaryMain: document.getElementById("summary-main"),
+    summaryVerdict: document.getElementById("summary-verdict"),
     statusLine: document.getElementById("status-line"),
     pills: document.getElementById("school-pills"),
     search: document.getElementById("search"),
     statusFilters: document.getElementById("status-filters"),
+    preset: document.getElementById("preset"),
     sort: document.getElementById("sort"),
     list: document.getElementById("list"),
   };
+
+  function preset() {
+    return Stats.PRESETS[state.preset] || Stats.PRESETS["95-10"];
+  }
 
   function formatInt(n) {
     return Number(n).toLocaleString("ru-RU");
@@ -62,10 +69,27 @@
     return (row.responses / row.active) * 100;
   }
 
+  function evalRow(row) {
+    return Stats.evaluate(row.responses, row.active, preset());
+  }
+
+  function aggregate(rows) {
+    const known = rows.filter((row) => row.active != null);
+    const n = known.reduce((sum, row) => sum + row.responses, 0);
+    const N = known.reduce((sum, row) => sum + row.active, 0);
+    return Stats.evaluate(n, N || null, preset());
+  }
+
   function barWidth(row) {
     const rate = rateOf(row);
     if (rate == null) return 0;
     return Math.max(0, Math.min(100, rate));
+  }
+
+  function tickLeft(row) {
+    const info = evalRow(row);
+    if (info.N == null || info.nMin == null || info.N <= 0) return null;
+    return Math.max(0, Math.min(100, (info.nMin / info.N) * 100));
   }
 
   function cloneRows(rows) {
@@ -104,23 +128,27 @@
     return true;
   }
 
+  function schoolRows(school) {
+    return school === "all" ? state.rows : state.rows.filter((row) => row.school === school);
+  }
+
   function schoolStats(school) {
-    const rows = school === "all" ? state.rows : state.rows.filter((row) => row.school === school);
-    const responses = rows.reduce((sum, row) => sum + row.responses, 0);
-    const active = rows.reduce((sum, row) => sum + (row.active || 0), 0);
+    const rows = schoolRows(school);
+    const info = aggregate(rows);
     return {
-      responses,
-      active,
-      rate: active > 0 ? (responses / active) * 100 : null,
+      responses: info.n,
+      active: info.N,
+      rate: info.N ? (info.n / info.N) * 100 : null,
+      representative: info.representative,
     };
   }
 
   function matchesStatus(row) {
-    const rate = rateOf(row);
+    const info = evalRow(row);
     if (state.status === "has") return row.responses > 0;
     if (state.status === "zero") return row.responses === 0;
-    if (state.status === "below") return rate != null && rate < TARGET;
-    if (state.status === "above") return rate != null && rate >= TARGET;
+    if (state.status === "not-rep") return info.N != null && !info.representative;
+    if (state.status === "rep") return info.representative;
     return true;
   }
 
@@ -142,6 +170,14 @@
         if (ra == null) return 1;
         if (rb == null) return -1;
         return state.sort === "rate-desc" ? rb - ra || a.id - b.id : ra - rb || a.id - b.id;
+      }
+      if (state.sort === "shortage") {
+        const sa = evalRow(a).shortage;
+        const sb = evalRow(b).shortage;
+        if (sa == null && sb == null) return a.id - b.id;
+        if (sa == null) return 1;
+        if (sb == null) return -1;
+        return sa - sb || a.id - b.id;
       }
       if (state.sort === "responses-desc") return b.responses - a.responses || a.id - b.id;
       if (state.sort === "students-desc") {
@@ -174,28 +210,66 @@
     return escapeHtml(value).replaceAll("'", "&#39;");
   }
 
+  function verdictLabel(info) {
+    if (info.verdict === "no-headcount") return "Нет численности";
+    if (info.verdict === "no-responses") return "Нет ответов";
+    if (info.verdict === "census") return "Сплошной охват";
+    if (info.verdict === "representative") return "Репрезентативна";
+    if (info.n === 1) return `Не репрез., −${info.shortage}`;
+    return `Не репрез., −${info.shortage}`;
+  }
+
+  function moeLabel(info) {
+    if (info.verdict === "no-headcount" || info.verdict === "no-responses") return "—";
+    if (info.n === 1 && info.N > 1) return "df = 0";
+    return Stats.formatMoe(info.moe) || "—";
+  }
+
   function tagsMarkup(row) {
-    const tags = [];
-    if (row.active == null) tags.push("нет численности");
+    const info = evalRow(row);
+    if (info.verdict === "no-headcount") return `<span class="tag">Нет численности</span>`;
+    if (info.verdict === "census") return `<span class="tag is-pass">Сплошной охват</span>`;
+    if (info.verdict === "representative") return `<span class="tag is-pass">Репрезентативна</span>`;
+    return "";
+  }
+
+  function countsText(row) {
+    const students = row.active == null ? "—" : formatInt(row.active);
+    return `${formatInt(row.responses)} / ${students}`;
+  }
+
+  function needText(row) {
+    const info = evalRow(row);
+    if (info.nMin == null) return "—";
+    return `нужно ${formatInt(info.nMin)}`;
+  }
+
+  function barMarkup(row) {
+    const tick = tickLeft(row);
+    const tickHtml = tick == null ? "" : `<span class="bar-tick" style="left:${tick}%"></span>`;
+    return `<span class="bar" aria-hidden="true"><span class="bar-fill" style="width:${barWidth(row)}%"></span>${tickHtml}</span>`;
+  }
+
+  function verdictMarkup(row) {
+    const info = evalRow(row);
     const rate = rateOf(row);
-    if (rate != null && rate >= TARGET) tags.push("≥ 30%");
-    return tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+    const muted = info.verdict === "no-responses" || info.verdict === "no-headcount" ? " is-muted" : "";
+    return `
+      <span class="verdict-block">
+        <span class="pct">${formatPct(rate)} · ${escapeHtml(moeLabel(info))}</span>
+        <span class="verdict${muted}">${escapeHtml(verdictLabel(info))}</span>
+      </span>
+    `;
   }
 
   function rowMarkup(row) {
-    const rate = rateOf(row);
-    const students = row.active == null ? "—" : formatInt(row.active);
     const school = showSchoolSubtext() ? `<span class="row-school">${escapeHtml(row.school)}</span>` : "";
     return `
       <a class="row" data-id="${row.id}" href="${escapeAttr(row.results_url)}" target="_blank" rel="noopener">
         <span class="row-name">${escapeHtml(row.label)}${tagsMarkup(row)}${school}</span>
-        <span class="row-num row-responses">${formatInt(row.responses)}</span>
-        <span class="row-num row-students">${students}</span>
-        <span class="row-counts-mobile">${formatInt(row.responses)} / ${students}</span>
-        <span class="rate">
-          <span class="bar" aria-hidden="true"><span style="width:${barWidth(row)}%"></span></span>
-          <span class="pct${rate == null ? " is-empty" : ""}">${formatPct(rate)}</span>
-        </span>
+        <span class="row-counts">${countsText(row)}<span class="need">${needText(row)}</span></span>
+        ${barMarkup(row)}
+        ${verdictMarkup(row)}
         <span class="chevron" aria-hidden="true">›</span>
       </a>
     `;
@@ -206,22 +280,39 @@
       <div class="skel-row" aria-hidden="true">
         <span class="skel-name-wrap"><span class="skel skel-name"></span></span>
         <span class="skel skel-num"></span>
-        <span class="skel skel-num"></span>
         <span class="skel-rate-wrap"><span class="skel skel-rate"></span></span>
+        <span class="skel skel-rate"></span>
         <span></span>
       </div>
     `).join("");
   }
 
+  function verdictShort(info) {
+    if (info.verdict === "no-headcount") return "нет численности";
+    if (info.verdict === "no-responses") return "нет ответов";
+    if (info.verdict === "census") return "сплошной охват";
+    if (info.verdict === "representative") return "репрезентативна";
+    return "не репрез.";
+  }
+
   function renderSummary() {
     if (!state.rows.length) {
-      els.summary.textContent = "— / — · —";
+      els.summaryMain.textContent = "— / — · —";
+      els.summaryVerdict.textContent = "—";
       return;
     }
-    const responses = state.rows.reduce((sum, row) => sum + row.responses, 0);
-    const active = state.rows.reduce((sum, row) => sum + (row.active || 0), 0);
-    const rate = active > 0 ? (responses / active) * 100 : null;
-    els.summary.textContent = `${formatInt(responses)} / ${formatInt(active)} · ${formatPct(rate)}`;
+    const info = aggregate(state.rows);
+    const known = state.rows.filter((row) => row.active != null);
+    const passed = known.filter((row) => evalRow(row).representative).length;
+    const rate = info.N ? (info.n / info.N) * 100 : null;
+    els.summaryMain.textContent = `${formatInt(info.n)} / ${formatInt(info.N || 0)} · ${formatPct(rate)}`;
+    const moe = info.n >= 2 ? moeLabel(info) : (info.n === 1 ? "df = 0" : "—");
+    const need = info.nMin == null ? "—" : `n_min ${formatInt(info.nMin)}`;
+    els.summaryVerdict.textContent = `${verdictShort(info)} · ${need} · ${moe} · ${formatInt(passed)} / ${formatInt(known.length)} репрезент.`;
+  }
+
+  function schoolMetaText(stats) {
+    return `${formatInt(stats.responses)} · ${formatPct(stats.rate)}`;
   }
 
   function renderSchools() {
@@ -233,9 +324,10 @@
     els.pills.innerHTML = items.map((item) => {
       const stats = schoolStats(item.id);
       const active = state.school === item.id ? " is-active" : "";
+      const rep = stats.representative ? " is-rep" : "";
       return `
-        <button type="button" class="school${active}" data-school="${escapeAttr(item.id)}">
-          ${escapeHtml(item.name)}<span class="school-meta">${formatInt(stats.responses)} · ${formatPct(stats.rate)}</span>
+        <button type="button" class="school${active}${rep}" data-school="${escapeAttr(item.id)}">
+          ${escapeHtml(item.name)}<span class="school-meta">${schoolMetaText(stats)}</span>
         </button>
       `;
     }).join("");
@@ -245,8 +337,9 @@
     [...els.pills.querySelectorAll("[data-school]")].forEach((button) => {
       const stats = schoolStats(button.dataset.school);
       const meta = button.querySelector(".school-meta");
-      if (meta) meta.textContent = `${formatInt(stats.responses)} · ${formatPct(stats.rate)}`;
+      if (meta) meta.textContent = schoolMetaText(stats);
       button.classList.toggle("is-active", state.school === button.dataset.school);
+      button.classList.toggle("is-rep", stats.representative);
     });
   }
 
@@ -281,21 +374,15 @@
   function patchRow(row) {
     const node = els.list.querySelector(`.row[data-id="${row.id}"]`);
     if (!node) return;
-    const rate = rateOf(row);
-    const students = row.active == null ? "—" : formatInt(row.active);
-    const responses = node.querySelector(".row-responses");
-    const studentsEl = node.querySelector(".row-students");
-    const mobile = node.querySelector(".row-counts-mobile");
-    const fill = node.querySelector(".bar > span");
-    const pct = node.querySelector(".pct");
-    if (responses) responses.textContent = formatInt(row.responses);
-    if (studentsEl) studentsEl.textContent = students;
-    if (mobile) mobile.textContent = `${formatInt(row.responses)} / ${students}`;
+    const counts = node.querySelector(".row-counts");
+    const fill = node.querySelector(".bar-fill");
+    const tick = node.querySelector(".bar-tick");
+    const verdict = node.querySelector(".verdict-block");
+    if (counts) counts.innerHTML = `${countsText(row)}<span class="need">${needText(row)}</span>`;
     if (fill) fill.style.width = `${barWidth(row)}%`;
-    if (pct) {
-      pct.textContent = formatPct(rate);
-      pct.classList.toggle("is-empty", rate == null);
-    }
+    const left = tickLeft(row);
+    if (tick && left != null) tick.style.left = `${left}%`;
+    if (verdict) verdict.outerHTML = verdictMarkup(row);
     const name = node.querySelector(".row-name");
     if (name) {
       const school = showSchoolSubtext() ? `<span class="row-school">${escapeHtml(row.school)}</span>` : "";
@@ -451,6 +538,10 @@
     els.sort.addEventListener("change", () => {
       state.sort = els.sort.value;
       renderList();
+    });
+    els.preset.addEventListener("change", () => {
+      state.preset = els.preset.value;
+      render();
     });
     els.statusFilters.addEventListener("click", (event) => {
       const button = event.target.closest("[data-status]");
