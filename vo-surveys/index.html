@@ -43,11 +43,27 @@
     </div>
 
     <div class="filters">
-      <div class="schools" id="school-pills" role="group" aria-label="Школы"></div>
+      <div class="schools-wrap">
+        <div class="schools" id="school-pills" role="group" aria-label="Школы">
+          <button type="button" class="school is-active" data-school="all">Все школы<span class="school-meta"><span>—</span><span>—</span></span></button>
+        </div>
+      </div>
       <div class="toolbar">
         <label class="search">
           <span class="sr-only">Поиск</span>
-          <input type="search" id="search" placeholder="Поиск" autocomplete="off">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.2 10.2 13.4 13.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input type="search" id="search" placeholder="Поиск" autocomplete="off" spellcheck="false">
+          <kbd class="search-hint" id="search-hint" aria-hidden="true">/</kbd>
+          <button type="button" class="search-clear" id="search-clear" aria-label="Очистить поиск" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.2 4.2 11.8 11.8 M11.8 4.2 4.2 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
         </label>
         <div class="status-filters" id="status-filters" role="group" aria-label="Итог">
           <button type="button" class="chip is-active" data-status="all">Все</button>
@@ -55,15 +71,6 @@
           <button type="button" class="chip" data-status="zero">0 ответов</button>
           <button type="button" class="chip" data-status="not-rep">Недостаточно</button>
           <button type="button" class="chip" data-status="rep">Хватает ответов</button>
-        </div>
-        <div class="preset" role="group" aria-label="Уверенность">
-          <span class="preset-label">Уверенность</span>
-          <button type="button" class="preset-btn" data-preset="80-10">80%</button>
-          <button type="button" class="preset-btn is-active" data-preset="90-10">90%</button>
-          <button type="button" class="preset-btn" data-preset="95-10">95%</button>
-          <span class="help">
-            <button type="button" class="help-btn" aria-label="Что значит уверенность" aria-expanded="false" data-tip="tip-confidence">?</button>
-          </span>
         </div>
         <label class="sort">
           <span class="sr-only">Сортировка</span>
@@ -75,7 +82,30 @@
             <option value="responses-desc">Ответы</option>
             <option value="students-desc">Студенты</option>
           </select>
+          <span class="sort-chevron" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6.25 8 10.25 12 6.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
         </label>
+        <div class="preset" role="group" aria-label="Уверенность">
+          <span class="preset-label">Уверенность</span>
+          <button type="button" class="preset-btn" data-preset="80-10">80%</button>
+          <button type="button" class="preset-btn is-active" data-preset="90-10">90%</button>
+          <button type="button" class="preset-btn" data-preset="95-10">95%</button>
+          <span class="help">
+            <button type="button" class="help-btn" aria-label="Что значит уверенность" aria-expanded="false" data-tip="tip-confidence">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6.15 6.05c.12-1.12.98-1.9 2.05-1.9 1.12 0 2.05.82 2.05 1.92 0 1.42-1.95 1.62-1.95 3.05" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="8.25" cy="11.55" r="0.7" fill="currentColor"/>
+              </svg>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="filter-meta" id="filter-meta">
+        <p class="filter-count" id="filter-count" hidden></p>
+        <button type="button" class="btn-reset" id="btn-reset" hidden>Сбросить</button>
       </div>
     </div>
 
@@ -86,13 +116,31 @@
       <span class="cols-verdict">
         Итог
         <span class="help">
-          <button type="button" class="help-btn" aria-label="Что значит итог" aria-expanded="false" data-tip="tip-verdict">?</button>
+          <button type="button" class="help-btn" aria-label="Что значит итог" aria-expanded="false" data-tip="tip-verdict">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6.15 6.05c.12-1.12.98-1.9 2.05-1.9 1.12 0 2.05.82 2.05 1.92 0 1.42-1.95 1.62-1.95 3.05" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8.25" cy="11.55" r="0.7" fill="currentColor"/>
+            </svg>
+          </button>
         </span>
       </span>
       <span></span>
     </div>
 
-    <section class="list" id="list" aria-label="Программы"></section>
+    <section class="list" id="list" aria-label="Программы">
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+      <div class="skel-row" aria-hidden="true"><span class="skel-name-wrap"><span class="skel skel-name"></span></span><span class="skel skel-num"></span><span class="skel-rate-wrap"><span class="skel skel-rate"></span></span><span class="skel skel-rate"></span><span></span></div>
+    </section>
 
     <footer class="footer">
       <p>Численность студентов на 25.12.2026</p>
@@ -116,7 +164,11 @@
     <div class="fail-dialog-panel">
       <div class="fail-dialog-head">
         <h2 id="fail-dialog-title">Почему не обновилось</h2>
-        <button type="button" class="fail-dialog-x" id="fail-dialog-x" aria-label="Закрыть">×</button>
+        <button type="button" class="fail-dialog-x" id="fail-dialog-x" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.2 4.2 11.8 11.8 M11.8 4.2 4.2 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
       <p class="fail-dialog-lead">Эти опросы не ответили при последнем обновлении — в таблице для них показаны предыдущие данные.</p>
       <ul class="fail-list" id="fail-list"></ul>

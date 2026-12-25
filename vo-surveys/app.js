@@ -8,6 +8,7 @@
   const FETCH_TIMEOUT_MS = 20000;
   const SKELETON_ROWS = 12;
   const Stats = window.VoStats;
+  const CHEVRON_SVG = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 11 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   const state = {
     data: null,
@@ -38,11 +39,18 @@
     closeDialogX: document.getElementById("fail-dialog-x"),
     pills: document.getElementById("school-pills"),
     search: document.getElementById("search"),
+    searchWrap: document.querySelector(".search"),
+    searchClear: document.getElementById("search-clear"),
     statusFilters: document.getElementById("status-filters"),
     preset: document.querySelector(".preset"),
     sort: document.getElementById("sort"),
     list: document.getElementById("list"),
+    filterCount: document.getElementById("filter-count"),
+    reset: document.getElementById("btn-reset"),
   };
+
+  let lastFocus = null;
+  let instantUi = false;
 
   function preset() {
     return Stats.PRESETS[state.preset] || Stats.PRESETS["90-10"];
@@ -160,6 +168,10 @@
     return true;
   }
 
+  function filtersActive() {
+    return state.school !== "all" || state.status !== "all" || Boolean(state.query.trim());
+  }
+
   function visibleRows() {
     const q = state.query.trim().toLowerCase();
     const schoolIndex = Object.fromEntries(state.data.schools.map((name, i) => [name, i]));
@@ -223,8 +235,8 @@
     if (info.verdict === "no-responses") return "Нет ответов";
     if (info.verdict === "census") return "Ответили все";
     if (info.verdict === "representative") return "Репрезентативна";
-    if (info.n === 1) return `Мало ответов · ещё ${info.shortage}`;
-    return `Недостаточно · ещё ${info.shortage}`;
+    if (info.n === 1) return `Мало ответов, ещё ${info.shortage}`;
+    return `Недостаточно, ещё ${info.shortage}`;
   }
 
   function tagsMarkup(row) {
@@ -272,7 +284,7 @@
         <span class="row-counts">${countsText(row)}<span class="need">${needText(row)}</span></span>
         ${barMarkup(row)}
         ${verdictMarkup(row)}
-        <span class="chevron" aria-hidden="true">›</span>
+        <span class="chevron" aria-hidden="true">${CHEVRON_SVG}</span>
       </a>
     `;
   }
@@ -299,8 +311,9 @@
     els.summaryMain.textContent = `${formatInt(info.n)} / ${formatInt(info.N || 0)} · ${formatPct(rate)}`;
   }
 
-  function schoolMetaText(stats) {
-    return `${formatInt(stats.responses)} · ${formatPct(stats.rate)}`;
+  function schoolMetaMarkup(stats) {
+    const rep = stats.representative ? `<span class="school-rep">хватает</span>` : "";
+    return `<span class="school-meta"><span>${formatInt(stats.responses)}</span><span>${formatPct(stats.rate)}</span>${rep}</span>`;
   }
 
   function renderSchools() {
@@ -315,7 +328,7 @@
       const rep = stats.representative ? " is-rep" : "";
       return `
         <button type="button" class="school${active}${rep}" data-school="${escapeAttr(item.id)}">
-          ${escapeHtml(item.name)}<span class="school-meta">${schoolMetaText(stats)}</span>
+          ${escapeHtml(item.name)}${schoolMetaMarkup(stats)}
         </button>
       `;
     }).join("");
@@ -325,20 +338,61 @@
     [...els.pills.querySelectorAll("[data-school]")].forEach((button) => {
       const stats = schoolStats(button.dataset.school);
       const meta = button.querySelector(".school-meta");
-      if (meta) meta.textContent = schoolMetaText(stats);
+      if (meta) meta.outerHTML = schoolMetaMarkup(stats);
       button.classList.toggle("is-active", state.school === button.dataset.school);
       button.classList.toggle("is-rep", stats.representative);
     });
   }
 
+  function syncSearchUi() {
+    const filled = Boolean(els.search.value);
+    els.searchWrap.classList.toggle("is-filled", filled);
+    els.searchClear.hidden = !filled;
+  }
+
+  function renderFilterMeta(visibleCount) {
+    const total = state.rows.length;
+    const active = filtersActive();
+    if (!state.data || !active) {
+      els.filterCount.hidden = true;
+      els.filterCount.textContent = "";
+      els.reset.hidden = true;
+      return;
+    }
+    els.filterCount.hidden = false;
+    els.reset.hidden = false;
+    els.filterCount.textContent = `Показано ${formatInt(visibleCount)} из ${formatInt(total)}`;
+  }
+
+  function resetFilters() {
+    state.school = "all";
+    state.status = "all";
+    state.query = "";
+    els.search.value = "";
+    els.sort.value = state.sort;
+    [...els.statusFilters.querySelectorAll("[data-status]")].forEach((chip) => {
+      chip.classList.toggle("is-active", chip.dataset.status === "all");
+    });
+    syncSearchUi();
+    patchSchools();
+    renderList();
+  }
+
   function renderList() {
     if (!state.data) {
       els.list.innerHTML = skeletonMarkup();
+      renderFilterMeta(0);
       return;
     }
     const rows = visibleRows();
+    renderFilterMeta(rows.length);
     if (!rows.length) {
-      els.list.innerHTML = `<div class="empty">Ничего не найдено</div>`;
+      els.list.innerHTML = `
+        <div class="empty">
+          <p>По текущему фильтру программ нет</p>
+          <button type="button" class="btn-reset" data-reset-filters>Сбросить фильтры</button>
+        </div>
+      `;
       return;
     }
 
@@ -395,6 +449,13 @@
     return `Не удалось обновить ${count} ${pluralRu(count, "опрос", "опроса", "опросов")}`;
   }
 
+  function retryFailedLabel(count) {
+    const n10 = count % 10;
+    const n100 = count % 100;
+    const noun = n100 >= 11 && n100 <= 14 ? "опросов" : n10 === 1 ? "опроса" : "опросов";
+    return `Повторить для ${count} ${noun}`;
+  }
+
   function normalizeFailed(failed) {
     if (!failed || typeof failed !== "object") return {};
     const next = {};
@@ -443,7 +504,7 @@
     els.failList.innerHTML = slugs.map((slug) => {
       const meta = surveyFailureMeta(slug);
       const reason = failureReason(state.failed[slug]);
-      const programs = meta.programs.length ? meta.programs.join(" · ") : "";
+      const programs = meta.programs.length ? meta.programs.join(", ") : "";
       const schools = meta.schools.join(", ");
       const title = meta.href
         ? `<a href="${escapeAttr(meta.href)}" target="_blank" rel="noopener">${escapeHtml(meta.title)}</a>`
@@ -452,25 +513,38 @@
       return `
         <li class="fail-item">
           ${title}
-          <p class="fail-meta">${escapeHtml([schools, programs].filter(Boolean).join(" · "))}</p>
+          <p class="fail-meta">${escapeHtml([schools, programs].filter(Boolean).join(", "))}</p>
           <p class="fail-reason">${escapeHtml(reason.text)}${detail}</p>
         </li>
       `;
     }).join("");
     if (els.retryFailed) {
       els.retryFailed.disabled = state.refreshing || !slugs.length;
-      els.retryFailed.textContent = state.refreshing ? "Повтор…" : "Повторить";
+      els.retryFailed.textContent = state.refreshing ? "Повтор…" : retryFailedLabel(slugs.length);
     }
   }
 
   function openFailDialog() {
     if (!Object.keys(state.failed).length || !els.failDialog) return;
+    lastFocus = document.activeElement;
     renderFailDialog();
     if (!els.failDialog.open) els.failDialog.showModal();
   }
 
-  function closeFailDialog() {
-    if (els.failDialog && els.failDialog.open) els.failDialog.close();
+  function closeFailDialog(instant) {
+    if (!els.failDialog || !els.failDialog.open) return;
+    const finish = () => {
+      els.failDialog.close();
+      els.failDialog.classList.remove("is-instant", "is-leaving");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    };
+    if (instant) {
+      els.failDialog.classList.add("is-instant");
+      finish();
+      return;
+    }
+    els.failDialog.classList.add("is-leaving");
+    window.setTimeout(finish, 160);
   }
 
   function renderStatus() {
@@ -484,7 +558,7 @@
     } else {
       els.statusLine.hidden = true;
       els.statusText.textContent = "";
-      closeFailDialog();
+      closeFailDialog(true);
     }
     if (els.failDialog && els.failDialog.open) renderFailDialog();
     const label = els.refresh.querySelector(".btn-refresh-label");
@@ -510,6 +584,7 @@
     renderSchools();
     renderList();
     renderStatus();
+    syncSearchUi();
   }
 
   function patchLive() {
@@ -517,6 +592,7 @@
     patchSchools();
     patchVisibleRows();
     renderStatus();
+    if (filtersActive()) renderFilterMeta(visibleRows().length);
   }
 
   function sleep(ms) {
@@ -684,13 +760,17 @@
     patchLive();
   }
 
-  function closeTips() {
+  function closeTips(instant) {
     document.querySelectorAll(".help-tip").forEach((tip) => {
       tip.hidden = true;
+      tip.classList.remove("is-enter");
     });
     document.querySelectorAll(".help-btn").forEach((btn) => {
       btn.setAttribute("aria-expanded", "false");
     });
+    if (!instant && lastFocus && lastFocus.classList && lastFocus.classList.contains("help-btn")) {
+      lastFocus.focus();
+    }
   }
 
   function placeTip(button, tip) {
@@ -703,19 +783,34 @@
     if (left + width > window.innerWidth - pad) left = window.innerWidth - pad - width;
     if (left < pad) left = pad;
     tip.style.left = `${left}px`;
-    tip.style.top = `${rect.bottom + 8}px`;
+    let top = rect.bottom + 8;
+    tip.style.top = `${top}px`;
     const tipRect = tip.getBoundingClientRect();
+    let originY = "top";
     if (tipRect.bottom > window.innerHeight - pad) {
-      tip.style.top = `${Math.max(pad, rect.top - tipRect.height - 8)}px`;
+      top = Math.max(pad, rect.top - tipRect.height - 8);
+      tip.style.top = `${top}px`;
+      originY = "bottom";
+    }
+    const originX = Math.max(12, Math.min(width - 12, rect.left + rect.width / 2 - left));
+    tip.style.setProperty("--tip-origin", `${originX}px ${originY}`);
+    if (!instantUi) {
+      tip.classList.add("is-enter");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => tip.classList.remove("is-enter"));
+      });
     }
   }
 
-  function openTip(button) {
+  function openTip(button, instant) {
     const tip = document.getElementById(button.dataset.tip);
     if (!tip) return;
-    closeTips();
+    lastFocus = button;
+    closeTips(true);
     button.setAttribute("aria-expanded", "true");
+    instantUi = Boolean(instant);
     placeTip(button, tip);
+    instantUi = false;
   }
 
   function bindHelp() {
@@ -734,34 +829,82 @@
         else openTip(button);
       });
       button.addEventListener("mouseenter", () => {
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
         openedByHover = true;
         openTip(button);
+      });
+      button.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          instantUi = true;
+        }
       });
     });
     document.querySelectorAll(".help, .help-tip").forEach((wrap) => {
       wrap.addEventListener("mouseleave", (event) => {
         const next = event.relatedTarget;
         if (next && (next.closest?.(".help") || next.closest?.(".help-tip"))) return;
-        closeTips();
+        closeTips(true);
       });
     });
     document.addEventListener("click", (event) => {
-      if (!event.target.closest(".help") && !event.target.closest(".help-tip")) closeTips();
+      if (!event.target.closest(".help") && !event.target.closest(".help-tip")) closeTips(true);
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeTips();
-    });
-    window.addEventListener("resize", closeTips);
-    window.addEventListener("scroll", closeTips, true);
+    window.addEventListener("resize", () => closeTips(true));
+    window.addEventListener("scroll", () => closeTips(true), true);
   }
 
   function bindFailDialog() {
     els.why.addEventListener("click", openFailDialog);
-    els.closeDialog.addEventListener("click", closeFailDialog);
-    els.closeDialogX.addEventListener("click", closeFailDialog);
+    els.closeDialog.addEventListener("click", () => closeFailDialog(false));
+    els.closeDialogX.addEventListener("click", () => closeFailDialog(false));
     els.retryFailed.addEventListener("click", () => refresh(true));
     els.failDialog.addEventListener("click", (event) => {
-      if (event.target === els.failDialog) closeFailDialog();
+      if (event.target === els.failDialog) closeFailDialog(false);
+    });
+    els.failDialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeFailDialog(true);
+    });
+  }
+
+  function isTypingTarget(node) {
+    if (!node || node === document.body) return false;
+    const tag = node.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || node.isContentEditable;
+  }
+
+  function bindKeyboard() {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        if (isTypingTarget(event.target) && event.target !== els.search) return;
+        event.preventDefault();
+        els.search.focus();
+        return;
+      }
+      if (event.key !== "Escape") return;
+      if (els.failDialog && els.failDialog.open) {
+        event.preventDefault();
+        closeFailDialog(true);
+        return;
+      }
+      const openTipBtn = document.querySelector('.help-btn[aria-expanded="true"]');
+      if (openTipBtn) {
+        event.preventDefault();
+        closeTips(true);
+        openTipBtn.focus();
+        return;
+      }
+      if (document.activeElement === els.search) {
+        event.preventDefault();
+        if (els.search.value) {
+          els.search.value = "";
+          state.query = "";
+          syncSearchUi();
+          renderList();
+        } else {
+          els.search.blur();
+        }
+      }
     });
   }
 
@@ -770,7 +913,19 @@
     bindFailDialog();
     els.search.addEventListener("input", () => {
       state.query = els.search.value;
+      syncSearchUi();
       renderList();
+    });
+    els.searchClear.addEventListener("click", () => {
+      els.search.value = "";
+      state.query = "";
+      syncSearchUi();
+      renderList();
+      els.search.focus();
+    });
+    els.reset.addEventListener("click", resetFilters);
+    els.list.addEventListener("click", (event) => {
+      if (event.target.closest("[data-reset-filters]")) resetFilters();
     });
     els.sort.addEventListener("change", () => {
       state.sort = els.sort.value;
@@ -786,6 +941,7 @@
       render();
     });
     bindHelp();
+    bindKeyboard();
     els.statusFilters.addEventListener("click", (event) => {
       const button = event.target.closest("[data-status]");
       if (!button) return;
@@ -808,6 +964,7 @@
     bind();
     renderList();
     renderStatus();
+    syncSearchUi();
     try {
       const response = await fetch("data.json", { cache: "no-store" });
       if (!response.ok) throw new Error("Нет данных");
