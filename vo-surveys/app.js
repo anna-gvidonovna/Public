@@ -14,7 +14,7 @@
     status: "all",
     query: "",
     sort: "school",
-    preset: "95-10",
+    preset: "90-10",
     updatedAt: null,
     failed: {},
     refreshing: false,
@@ -31,13 +31,13 @@
     pills: document.getElementById("school-pills"),
     search: document.getElementById("search"),
     statusFilters: document.getElementById("status-filters"),
-    preset: document.getElementById("preset"),
+    preset: document.querySelector(".preset"),
     sort: document.getElementById("sort"),
     list: document.getElementById("list"),
   };
 
   function preset() {
-    return Stats.PRESETS[state.preset] || Stats.PRESETS["95-10"];
+    return Stats.PRESETS[state.preset] || Stats.PRESETS["90-10"];
   }
 
   function formatInt(n) {
@@ -213,22 +213,22 @@
   function verdictLabel(info) {
     if (info.verdict === "no-headcount") return "Нет численности";
     if (info.verdict === "no-responses") return "Нет ответов";
-    if (info.verdict === "census") return "Сплошной охват";
+    if (info.verdict === "census") return "Ответили все";
     if (info.verdict === "representative") return "Репрезентативна";
-    if (info.n === 1) return `Не репрез., −${info.shortage}`;
-    return `Не репрез., −${info.shortage}`;
+    if (info.n === 1) return `Мало ответов · ещё ${info.shortage}`;
+    return `Недостаточно · ещё ${info.shortage}`;
   }
 
   function moeLabel(info) {
     if (info.verdict === "no-headcount" || info.verdict === "no-responses") return "—";
-    if (info.n === 1 && info.N > 1) return "df = 0";
+    if (info.n === 1 && info.N > 1) return "—";
     return Stats.formatMoe(info.moe) || "—";
   }
 
   function tagsMarkup(row) {
     const info = evalRow(row);
     if (info.verdict === "no-headcount") return `<span class="tag">Нет численности</span>`;
-    if (info.verdict === "census") return `<span class="tag is-pass">Сплошной охват</span>`;
+    if (info.verdict === "census") return `<span class="tag is-pass">Ответили все</span>`;
     if (info.verdict === "representative") return `<span class="tag is-pass">Репрезентативна</span>`;
     return "";
   }
@@ -290,9 +290,10 @@
   function verdictShort(info) {
     if (info.verdict === "no-headcount") return "нет численности";
     if (info.verdict === "no-responses") return "нет ответов";
-    if (info.verdict === "census") return "сплошной охват";
-    if (info.verdict === "representative") return "репрезентативна";
-    return "не репрез.";
+    if (info.verdict === "census") return "ответили все";
+    if (info.verdict === "representative") return "хватает ответов";
+    if (info.n === 1) return "мало ответов";
+    return "недостаточно";
   }
 
   function renderSummary() {
@@ -306,9 +307,9 @@
     const passed = known.filter((row) => evalRow(row).representative).length;
     const rate = info.N ? (info.n / info.N) * 100 : null;
     els.summaryMain.textContent = `${formatInt(info.n)} / ${formatInt(info.N || 0)} · ${formatPct(rate)}`;
-    const moe = info.n >= 2 ? moeLabel(info) : (info.n === 1 ? "df = 0" : "—");
-    const need = info.nMin == null ? "—" : `n_min ${formatInt(info.nMin)}`;
-    els.summaryVerdict.textContent = `${verdictShort(info)} · ${need} · ${moe} · ${formatInt(passed)} / ${formatInt(known.length)} репрезент.`;
+    const moe = info.n >= 2 ? moeLabel(info) : "—";
+    const need = info.nMin == null ? "—" : (info.shortage > 0 ? `ещё ${formatInt(info.shortage)}` : "порог пройден");
+    els.summaryVerdict.textContent = `${verdictShort(info)} · ${need} · ${moe} · хватает у ${formatInt(passed)} из ${formatInt(known.length)}`;
   }
 
   function schoolMetaText(stats) {
@@ -529,6 +530,77 @@
     patchLive();
   }
 
+  function closeTips() {
+    document.querySelectorAll(".help-tip").forEach((tip) => {
+      tip.hidden = true;
+    });
+    document.querySelectorAll(".help-btn").forEach((btn) => {
+      btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function placeTip(button, tip) {
+    tip.hidden = false;
+    const pad = 12;
+    const rect = button.getBoundingClientRect();
+    const width = Math.min(320, window.innerWidth - pad * 2);
+    tip.style.width = `${width}px`;
+    let left = rect.left;
+    if (left + width > window.innerWidth - pad) left = window.innerWidth - pad - width;
+    if (left < pad) left = pad;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${rect.bottom + 8}px`;
+    const tipRect = tip.getBoundingClientRect();
+    if (tipRect.bottom > window.innerHeight - pad) {
+      tip.style.top = `${Math.max(pad, rect.top - tipRect.height - 8)}px`;
+    }
+  }
+
+  function openTip(button) {
+    const tip = document.getElementById(button.dataset.tip);
+    if (!tip) return;
+    closeTips();
+    button.setAttribute("aria-expanded", "true");
+    placeTip(button, tip);
+  }
+
+  function bindHelp() {
+    document.querySelectorAll(".help-btn").forEach((button) => {
+      let openedByHover = false;
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (openedByHover) {
+          openedByHover = false;
+          openTip(button);
+          return;
+        }
+        const open = button.getAttribute("aria-expanded") === "true";
+        if (open) closeTips();
+        else openTip(button);
+      });
+      button.addEventListener("mouseenter", () => {
+        openedByHover = true;
+        openTip(button);
+      });
+    });
+    document.querySelectorAll(".help, .help-tip").forEach((wrap) => {
+      wrap.addEventListener("mouseleave", (event) => {
+        const next = event.relatedTarget;
+        if (next && (next.closest?.(".help") || next.closest?.(".help-tip"))) return;
+        closeTips();
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".help") && !event.target.closest(".help-tip")) closeTips();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeTips();
+    });
+    window.addEventListener("resize", closeTips);
+    window.addEventListener("scroll", closeTips, true);
+  }
+
   function bind() {
     els.refresh.addEventListener("click", refresh);
     els.search.addEventListener("input", () => {
@@ -539,10 +611,16 @@
       state.sort = els.sort.value;
       renderList();
     });
-    els.preset.addEventListener("change", () => {
-      state.preset = els.preset.value;
+    els.preset.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-preset]");
+      if (!button) return;
+      state.preset = button.dataset.preset;
+      [...els.preset.querySelectorAll("[data-preset]")].forEach((item) => {
+        item.classList.toggle("is-active", item === button);
+      });
       render();
     });
+    bindHelp();
     els.statusFilters.addEventListener("click", (event) => {
       const button = event.target.closest("[data-status]");
       if (!button) return;

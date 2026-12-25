@@ -4,9 +4,9 @@
   else root.VoStats = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const PRESETS = {
-    "95-10": { id: "95-10", confidence: 0.95, error: 0.10, z: 1.959964, label: "95% / ±10%" },
-    "95-5": { id: "95-5", confidence: 0.95, error: 0.05, z: 1.959964, label: "95% / ±5%" },
-    "90-10": { id: "90-10", confidence: 0.90, error: 0.10, z: 1.644854, label: "90% / ±10%" },
+    "80-10": { id: "80-10", confidence: 0.80, error: 0.10, z: 1.281552, label: "80%" },
+    "90-10": { id: "90-10", confidence: 0.90, error: 0.10, z: 1.644854, label: "90%" },
+    "95-10": { id: "95-10", confidence: 0.95, error: 0.10, z: 1.959964, label: "95%" },
   };
 
   const LANCZOS = [
@@ -126,8 +126,7 @@
     if (N == null || N <= 0) return null;
     if (N === 1) return 1;
     if (N === 2) return 2;
-    const start = Math.max(2, Math.ceil(cochranFpc(N, preset.z, preset.error)));
-    for (let n = Math.min(start, N); n <= N; n += 1) {
+    for (let n = 2; n <= N; n += 1) {
       if (n === N) return N;
       const moe = moeAt(n, N, preset.confidence);
       if (moe != null && moe <= preset.error) return n;
