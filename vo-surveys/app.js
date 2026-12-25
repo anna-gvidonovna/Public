@@ -219,12 +219,6 @@
     return `Недостаточно · ещё ${info.shortage}`;
   }
 
-  function moeLabel(info) {
-    if (info.verdict === "no-headcount" || info.verdict === "no-responses") return "—";
-    if (info.n === 1 && info.N > 1) return "—";
-    return Stats.formatMoe(info.moe) || "—";
-  }
-
   function tagsMarkup(row) {
     const info = evalRow(row);
     if (info.verdict === "no-headcount") return `<span class="tag">Нет численности</span>`;
@@ -256,7 +250,7 @@
     const muted = info.verdict === "no-responses" || info.verdict === "no-headcount" ? " is-muted" : "";
     return `
       <span class="verdict-block">
-        <span class="pct">${formatPct(rate)} · ${escapeHtml(moeLabel(info))}</span>
+        <span class="pct">${formatPct(rate)}</span>
         <span class="verdict${muted}">${escapeHtml(verdictLabel(info))}</span>
       </span>
     `;
@@ -307,9 +301,8 @@
     const passed = known.filter((row) => evalRow(row).representative).length;
     const rate = info.N ? (info.n / info.N) * 100 : null;
     els.summaryMain.textContent = `${formatInt(info.n)} / ${formatInt(info.N || 0)} · ${formatPct(rate)}`;
-    const moe = info.n >= 2 ? moeLabel(info) : "—";
     const need = info.nMin == null ? "—" : (info.shortage > 0 ? `ещё ${formatInt(info.shortage)}` : "порог пройден");
-    els.summaryVerdict.textContent = `${verdictShort(info)} · ${need} · ${moe} · хватает у ${formatInt(passed)} из ${formatInt(known.length)}`;
+    els.summaryVerdict.textContent = `${verdictShort(info)} · ${need} · хватает у ${formatInt(passed)} из ${formatInt(known.length)}`;
   }
 
   function schoolMetaText(stats) {
@@ -405,12 +398,21 @@
       els.statusLine.hidden = true;
       els.statusLine.textContent = "";
     }
+    const label = els.refresh.querySelector(".btn-refresh-label");
+    const fill = els.refresh.querySelector(".btn-refresh-progress-fill");
+    const pct = state.refreshTotal ? Math.max(0, Math.min(100, (state.refreshDone / state.refreshTotal) * 100)) : 0;
     if (state.refreshing) {
       els.refresh.disabled = true;
-      els.refresh.textContent = `${state.refreshDone} / ${state.refreshTotal}`;
+      els.refresh.classList.add("is-refreshing");
+      els.refresh.setAttribute("aria-busy", "true");
+      if (label) label.textContent = "Обновление…";
+      if (fill) fill.style.width = `${pct}%`;
     } else {
       els.refresh.disabled = false;
-      els.refresh.textContent = "Обновить";
+      els.refresh.classList.remove("is-refreshing");
+      els.refresh.removeAttribute("aria-busy");
+      if (label) label.textContent = "Обновить";
+      if (fill) fill.style.width = "0%";
     }
   }
 

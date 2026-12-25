@@ -91,8 +91,13 @@ h1 {
 
 .btn-refresh {
   appearance: none;
-  width: 108px;
+  position: relative;
+  width: 132px;
+  min-width: 132px;
+  max-width: 132px;
   height: 32px;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--black);
   background: var(--black);
   color: var(--white);
@@ -102,11 +107,43 @@ h1 {
   cursor: pointer;
 }
 
+.btn-refresh-label {
+  display: block;
+  line-height: 30px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-refresh-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.btn-refresh-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--black);
+  transition: width 0.28s ease;
+}
+
 .btn-refresh:hover { background: var(--ink); }
-.btn-refresh:disabled {
-  background: var(--gray-600);
-  border-color: var(--gray-600);
+.btn-refresh:disabled,
+.btn-refresh.is-refreshing,
+.btn-refresh.is-refreshing:hover {
+  background: var(--white);
+  border-color: var(--black);
+  color: var(--black);
   cursor: wait;
+}
+
+.btn-refresh.is-refreshing .btn-refresh-progress {
+  background: var(--gray-200);
 }
 
 .status-line {

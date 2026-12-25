@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Опросы ВО</title>
+  <title>Опросы ВО — отвечаемость</title>
+  <meta name="description" content="Дашборд отвечаемости промежуточных опросов высшего образования · Универсальный Университет">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anna-gvidonovna.github.io/Public/vo-surveys/">
+  <meta property="og:title" content="Опросы ВО — отвечаемость">
+  <meta property="og:description" content="Дашборд отвечаемости промежуточных опросов высшего образования · Универсальный Университет">
+  <meta property="og:image" content="https://anna-gvidonovna.github.io/Public/vo-surveys/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Опросы ВО — отвечаемость">
+  <meta name="twitter:description" content="Дашборд отвечаемости промежуточных опросов высшего образования · Универсальный Университет">
+  <meta name="twitter:image" content="https://anna-gvidonovna.github.io/Public/vo-surveys/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +36,10 @@
         </p>
       </div>
       <p class="updated" id="updated-at">—</p>
-      <button type="button" class="btn-refresh" id="btn-refresh">Обновить</button>
+      <button type="button" class="btn-refresh" id="btn-refresh">
+        <span class="btn-refresh-label">Обновить</span>
+        <span class="btn-refresh-progress" aria-hidden="true"><span class="btn-refresh-progress-fill"></span></span>
+      </button>
     </header>
 
     <p class="status-line" id="status-line" hidden></p>
@@ -82,7 +97,7 @@
     <section class="list" id="list" aria-label="Программы"></section>
 
     <footer class="footer">
-      <p>Численность на 16.11.2026 · без ссылки на опрос: Современная музыка (МШМ, 1 курс, 36)</p>
+      <p>Численность студентов на 16.11.2026</p>
       <details class="method">
         <summary>Как это считается</summary>
         <p>Чтобы делать выводы по всей группе, нужна не просто «какая-то доля» ответов. В маленькой группе почти каждый студент влияет на картину, поэтому ответить должна большая часть. В большой группе достаточно меньшей доли.</p>
