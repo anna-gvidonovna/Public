@@ -3,106 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Отвечаемость · промежуточные опросы ВО · осень 2026</title>
-  <meta name="description" content="Отвечаемость на промежуточные опросы программ высшего образования АНО ВО «Универсальный Университет», осень 2026.">
+  <title>Опросы ВО</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="page">
     <header class="header">
-      <div class="header-copy">
-        <p class="eyebrow">АНО ВО «Универсальный Университет»</p>
-        <h1>Промежуточные опросы ВО</h1>
-        <p class="lede">Отвечаемость по программам и курсам · осень 2026</p>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn-refresh" id="btn-refresh">Обновить</button>
-        <p class="updated" id="updated-at">Обновлено: —</p>
-        <p class="progress" id="refresh-progress" hidden></p>
-      </div>
+      <h1>Опросы ВО</h1>
+      <p class="summary" id="summary">— / — · —</p>
+      <p class="updated" id="updated-at">—</p>
+      <button type="button" class="btn-refresh" id="btn-refresh">Обновить</button>
     </header>
 
-    <p class="banner" id="load-error" hidden></p>
-    <div class="warnings" id="refresh-warnings" hidden></div>
+    <p class="status-line" id="status-line" hidden></p>
 
-    <section class="kpis" aria-label="Сводка">
-      <article class="kpi">
-        <p class="kpi-label">Всего ответов</p>
-        <p class="kpi-value" id="kpi-responses">—</p>
-      </article>
-      <article class="kpi">
-        <p class="kpi-label">Активных студентов</p>
-        <p class="kpi-value" id="kpi-active">—</p>
-        <p class="kpi-note">на 16.11.2026</p>
-      </article>
-      <article class="kpi">
-        <p class="kpi-label">Общая отвечаемость</p>
-        <p class="kpi-value" id="kpi-rate">—</p>
-      </article>
-      <article class="kpi">
-        <p class="kpi-label">Программ с ≥ 30%</p>
-        <p class="kpi-value" id="kpi-threshold">—</p>
-        <p class="kpi-note">30% — ориентир</p>
-      </article>
-    </section>
-
-    <section class="schools" aria-label="Школы">
-      <div class="pills" id="school-pills"></div>
-    </section>
-
-    <section class="controls" aria-label="Фильтры">
-      <label class="search">
-        <span class="sr-only">Поиск по программе</span>
-        <input type="search" id="search" placeholder="Поиск по программе" autocomplete="off">
-      </label>
-      <div class="status-filters" id="status-filters" role="group" aria-label="Статус отвечаемости">
-        <button type="button" class="chip is-active" data-status="all">Все</button>
-        <button type="button" class="chip" data-status="has">Есть ответы</button>
-        <button type="button" class="chip" data-status="zero">0 ответов</button>
-        <button type="button" class="chip" data-status="below">&lt; 30%</button>
-        <button type="button" class="chip" data-status="above">≥ 30%</button>
+    <div class="filters">
+      <div class="schools" id="school-pills" role="group" aria-label="Школы"></div>
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr-only">Поиск</span>
+          <input type="search" id="search" placeholder="Поиск" autocomplete="off">
+        </label>
+        <div class="status-filters" id="status-filters" role="group" aria-label="Отвечаемость">
+          <button type="button" class="chip is-active" data-status="all">Все</button>
+          <button type="button" class="chip" data-status="has">Есть ответы</button>
+          <button type="button" class="chip" data-status="zero">0 ответов</button>
+          <button type="button" class="chip" data-status="below">&lt; 30%</button>
+          <button type="button" class="chip" data-status="above">≥ 30%</button>
+        </div>
+        <label class="sort">
+          <span class="sr-only">Сортировка</span>
+          <select id="sort">
+            <option value="school">По школе</option>
+            <option value="rate-desc">Отвечаемость ↓</option>
+            <option value="rate-asc">Отвечаемость ↑</option>
+            <option value="responses-desc">Ответы</option>
+            <option value="students-desc">Студенты</option>
+          </select>
+        </label>
       </div>
-      <label class="sort">
-        <span>Сортировка</span>
-        <select id="sort">
-          <option value="school">по школе</option>
-          <option value="rate-desc">% отвечаемости по убыванию</option>
-          <option value="rate-asc">% отвечаемости по возрастанию</option>
-          <option value="responses-desc">числу ответов</option>
-          <option value="students-desc">числу студентов</option>
-        </select>
-      </label>
-    </section>
+    </div>
 
-    <p class="list-meta" id="list-meta"></p>
+    <div class="cols" aria-hidden="true">
+      <span>Программа</span>
+      <span>Ответы</span>
+      <span>Студенты</span>
+      <span>Отвечаемость</span>
+      <span></span>
+    </div>
 
-    <section class="list" aria-label="Программы и курсы">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Программа и курс</th>
-              <th>Ответов / студентов</th>
-              <th>Отвечаемость</th>
-              <th>Ссылки</th>
-            </tr>
-          </thead>
-          <tbody id="table-body"></tbody>
-        </table>
-      </div>
-      <div class="cards" id="card-list"></div>
-    </section>
+    <section class="list" id="list" aria-label="Программы"></section>
 
-    <footer class="footer">
-      <p>Численность студентов — данные на 16.11.2026 (активные = набор − отчисленные − академический отпуск).</p>
-      <p>«Подготовительная программа 3D-графика: Игры, VFX, XR и виртуальное производство» (СКРИМ) — нет данных о численности, поэтому процент не считается.</p>
-      <p>«Современная музыка» (МШМ, 1 курс, 36 студентов) — нет ссылки на опрос, в список программ не входит.</p>
-      <p>Счётчики ответов берутся из открытых страниц результатов Testograf. Кнопка «Обновить» запрашивает актуальные данные в браузере.</p>
-    </footer>
+    <footer class="footer">Численность на 16.11.2026 · без ссылки на опрос: Современная музыка (МШМ, 1 курс, 36)</footer>
   </div>
   <script src="app.js"></script>
 </body>

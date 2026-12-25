@@ -5,6 +5,7 @@
   const STAT_URL = "https://core.testograf.ru/core/v1/get/stat_question";
   const CONCURRENCY = 5;
   const TARGET = 30;
+  const SKELETON_ROWS = 12;
 
   const state = {
     data: null,
@@ -16,25 +17,20 @@
     updatedAt: null,
     failed: {},
     refreshing: false,
+    refreshDone: 0,
+    refreshTotal: 21,
   };
 
   const els = {
     refresh: document.getElementById("btn-refresh"),
     updated: document.getElementById("updated-at"),
-    progress: document.getElementById("refresh-progress"),
-    loadError: document.getElementById("load-error"),
-    warnings: document.getElementById("refresh-warnings"),
-    kpiResponses: document.getElementById("kpi-responses"),
-    kpiActive: document.getElementById("kpi-active"),
-    kpiRate: document.getElementById("kpi-rate"),
-    kpiThreshold: document.getElementById("kpi-threshold"),
+    summary: document.getElementById("summary"),
+    statusLine: document.getElementById("status-line"),
     pills: document.getElementById("school-pills"),
     search: document.getElementById("search"),
     statusFilters: document.getElementById("status-filters"),
     sort: document.getElementById("sort"),
-    listMeta: document.getElementById("list-meta"),
-    tableBody: document.getElementById("table-body"),
-    cards: document.getElementById("card-list"),
+    list: document.getElementById("list"),
   };
 
   function formatInt(n) {
@@ -47,9 +43,9 @@
   }
 
   function formatMoscow(iso) {
-    if (!iso) return "Обновлено: —";
+    if (!iso) return "—";
     const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return "Обновлено: —";
+    if (Number.isNaN(date.getTime())) return "—";
     const formatted = new Intl.DateTimeFormat("ru-RU", {
       timeZone: "Europe/Moscow",
       day: "2-digit",
@@ -58,20 +54,12 @@
       hour: "2-digit",
       minute: "2-digit",
     }).format(date);
-    return `Обновлено: ${formatted} МСК`;
+    return `${formatted} МСК`;
   }
 
   function rateOf(row) {
     if (row.active == null || row.active <= 0) return null;
     return (row.responses / row.active) * 100;
-  }
-
-  function toneOf(row) {
-    const rate = rateOf(row);
-    if (rate == null) return "na";
-    if (row.responses === 0 || rate === 0) return "zero";
-    if (rate < TARGET) return "low";
-    return "ok";
   }
 
   function barWidth(row) {
@@ -94,12 +82,11 @@
   }
 
   function writeCache() {
-    const payload = {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
       updatedAt: state.updatedAt,
       responses: Object.fromEntries(state.rows.map((row) => [String(row.id), row.responses])),
       failed: state.failed,
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    }));
   }
 
   function applyCache(cache, snapshotAt) {
@@ -121,8 +108,11 @@
     const rows = school === "all" ? state.rows : state.rows.filter((row) => row.school === school);
     const responses = rows.reduce((sum, row) => sum + row.responses, 0);
     const active = rows.reduce((sum, row) => sum + (row.active || 0), 0);
-    const rate = active > 0 ? (responses / active) * 100 : null;
-    return { responses, active, rate, count: rows.length };
+    return {
+      responses,
+      active,
+      rate: active > 0 ? (responses / active) * 100 : null,
+    };
   }
 
   function matchesStatus(row) {
@@ -164,36 +154,12 @@
     return rows;
   }
 
-  function rateMarkup(row) {
-    const tone = toneOf(row);
-    const rate = rateOf(row);
-    return `
-      <div class="rate tone-${tone}">
-        <div class="rate-row">
-          <div class="bar" aria-hidden="true"><span style="width:${barWidth(row)}%"></span></div>
-          <span class="pct">${formatPct(rate)}</span>
-        </div>
-      </div>
-    `;
+  function showSchoolSubtext() {
+    return state.school === "all" && state.sort !== "school";
   }
 
-  function warningMarkup(row) {
-    const message = state.failed[row.slug];
-    return message ? `<span class="row-warning">Не удалось обновить: ${escapeHtml(message)}</span>` : "";
-  }
-
-  function linksMarkup(row) {
-    return `
-      <div class="links">
-        <a href="${escapeAttr(row.results_url)}" target="_blank" rel="noopener noreferrer">Результаты</a>
-        <a href="${escapeAttr(row.student_url)}" target="_blank" rel="noopener noreferrer">Опрос</a>
-      </div>
-    `;
-  }
-
-  function countsText(row) {
-    const active = row.active == null ? "—" : formatInt(row.active);
-    return `${formatInt(row.responses)} / ${active}`;
+  function groupBySchool() {
+    return state.school === "all" && state.sort === "school";
   }
 
   function escapeHtml(value) {
@@ -208,90 +174,170 @@
     return escapeHtml(value).replaceAll("'", "&#39;");
   }
 
-  function renderKpis() {
-    const responses = state.rows.reduce((sum, row) => sum + row.responses, 0);
-    const active = state.rows.reduce((sum, row) => sum + (row.active || 0), 0);
-    const withHeadcount = state.rows.filter((row) => row.active != null);
-    const reached = withHeadcount.filter((row) => rateOf(row) >= TARGET).length;
-    els.kpiResponses.textContent = formatInt(responses);
-    els.kpiActive.textContent = formatInt(active);
-    els.kpiRate.textContent = formatPct(active > 0 ? (responses / active) * 100 : null);
-    els.kpiThreshold.textContent = `${formatInt(reached)} / ${formatInt(withHeadcount.length)}`;
+  function tagsMarkup(row) {
+    const tags = [];
+    if (row.active == null) tags.push("нет численности");
+    const rate = rateOf(row);
+    if (rate != null && rate >= TARGET) tags.push("≥ 30%");
+    return tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
   }
 
-  function renderPills() {
+  function rowMarkup(row) {
+    const rate = rateOf(row);
+    const students = row.active == null ? "—" : formatInt(row.active);
+    const school = showSchoolSubtext() ? `<span class="row-school">${escapeHtml(row.school)}</span>` : "";
+    return `
+      <a class="row" data-id="${row.id}" href="${escapeAttr(row.results_url)}" target="_blank" rel="noopener">
+        <span class="row-name">${escapeHtml(row.label)}${tagsMarkup(row)}${school}</span>
+        <span class="row-num row-responses">${formatInt(row.responses)}</span>
+        <span class="row-num row-students">${students}</span>
+        <span class="row-counts-mobile">${formatInt(row.responses)} / ${students}</span>
+        <span class="rate">
+          <span class="bar" aria-hidden="true"><span style="width:${barWidth(row)}%"></span></span>
+          <span class="pct${rate == null ? " is-empty" : ""}">${formatPct(rate)}</span>
+        </span>
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+    `;
+  }
+
+  function skeletonMarkup() {
+    return Array.from({ length: SKELETON_ROWS }, () => `
+      <div class="skel-row" aria-hidden="true">
+        <span class="skel-name-wrap"><span class="skel skel-name"></span></span>
+        <span class="skel skel-num"></span>
+        <span class="skel skel-num"></span>
+        <span class="skel-rate-wrap"><span class="skel skel-rate"></span></span>
+        <span></span>
+      </div>
+    `).join("");
+  }
+
+  function renderSummary() {
+    if (!state.rows.length) {
+      els.summary.textContent = "— / — · —";
+      return;
+    }
+    const responses = state.rows.reduce((sum, row) => sum + row.responses, 0);
+    const active = state.rows.reduce((sum, row) => sum + (row.active || 0), 0);
+    const rate = active > 0 ? (responses / active) * 100 : null;
+    els.summary.textContent = `${formatInt(responses)} / ${formatInt(active)} · ${formatPct(rate)}`;
+  }
+
+  function renderSchools() {
+    if (!state.data) {
+      els.pills.innerHTML = "";
+      return;
+    }
     const items = [{ id: "all", name: "Все школы" }, ...state.data.schools.map((name) => ({ id: name, name }))];
     els.pills.innerHTML = items.map((item) => {
       const stats = schoolStats(item.id);
       const active = state.school === item.id ? " is-active" : "";
       return `
-        <button type="button" class="pill${active}" data-school="${escapeAttr(item.id)}">
-          <span class="pill-name">${escapeHtml(item.name)}</span>
-          <span class="school-meta">${formatInt(stats.responses)} · ${formatPct(stats.rate)}</span>
+        <button type="button" class="school${active}" data-school="${escapeAttr(item.id)}">
+          ${escapeHtml(item.name)}<span class="school-meta">${formatInt(stats.responses)} · ${formatPct(stats.rate)}</span>
         </button>
       `;
     }).join("");
   }
 
-  function renderList() {
-    const rows = visibleRows();
-    els.listMeta.textContent = `${formatInt(rows.length)} из ${formatInt(state.rows.length)} программ и курсов`;
-
-    if (!rows.length) {
-      els.tableBody.innerHTML = `<tr><td colspan="4">Ничего не найдено.</td></tr>`;
-      els.cards.innerHTML = `<div class="card">Ничего не найдено.</div>`;
-      return;
-    }
-
-    els.tableBody.innerHTML = rows.map((row) => `
-      <tr data-id="${row.id}">
-        <td>
-          <div class="program-name">${escapeHtml(row.label)}</div>
-          <span class="program-school">${escapeHtml(row.school)}</span>
-          ${warningMarkup(row)}
-        </td>
-        <td class="counts">${countsText(row)}</td>
-        <td>${rateMarkup(row)}</td>
-        <td>${linksMarkup(row)}</td>
-      </tr>
-    `).join("");
-
-    els.cards.innerHTML = rows.map((row) => `
-      <article class="card" data-id="${row.id}">
-        <div class="card-top">
-          <div>
-            <div class="program-name">${escapeHtml(row.label)}</div>
-            <span class="program-school">${escapeHtml(row.school)}</span>
-            ${warningMarkup(row)}
-          </div>
-          <div class="counts">${countsText(row)}</div>
-        </div>
-        ${rateMarkup(row)}
-        ${linksMarkup(row)}
-      </article>
-    `).join("");
+  function patchSchools() {
+    [...els.pills.querySelectorAll("[data-school]")].forEach((button) => {
+      const stats = schoolStats(button.dataset.school);
+      const meta = button.querySelector(".school-meta");
+      if (meta) meta.textContent = `${formatInt(stats.responses)} · ${formatPct(stats.rate)}`;
+      button.classList.toggle("is-active", state.school === button.dataset.school);
+    });
   }
 
-  function renderWarnings() {
-    const entries = Object.entries(state.failed);
-    if (!entries.length) {
-      els.warnings.hidden = true;
-      els.warnings.innerHTML = "";
+  function renderList() {
+    if (!state.data) {
+      els.list.innerHTML = skeletonMarkup();
       return;
     }
-    els.warnings.hidden = false;
-    els.warnings.innerHTML = `
-      <strong>Часть опросов не обновилась.</strong> Для них сохранены предыдущие значения.
-      <ul>${entries.map(([slug, message]) => `<li>${escapeHtml(slug)} — ${escapeHtml(message)}</li>`).join("")}</ul>
-    `;
+    const rows = visibleRows();
+    if (!rows.length) {
+      els.list.innerHTML = `<div class="empty">Ничего не найдено</div>`;
+      return;
+    }
+
+    if (!groupBySchool()) {
+      els.list.innerHTML = rows.map(rowMarkup).join("");
+      return;
+    }
+
+    const chunks = [];
+    let current = null;
+    rows.forEach((row) => {
+      if (row.school !== current) {
+        current = row.school;
+        chunks.push(`<h2 class="group-title">${escapeHtml(current)}</h2>`);
+      }
+      chunks.push(rowMarkup(row));
+    });
+    els.list.innerHTML = chunks.join("");
+  }
+
+  function patchRow(row) {
+    const node = els.list.querySelector(`.row[data-id="${row.id}"]`);
+    if (!node) return;
+    const rate = rateOf(row);
+    const students = row.active == null ? "—" : formatInt(row.active);
+    const responses = node.querySelector(".row-responses");
+    const studentsEl = node.querySelector(".row-students");
+    const mobile = node.querySelector(".row-counts-mobile");
+    const fill = node.querySelector(".bar > span");
+    const pct = node.querySelector(".pct");
+    if (responses) responses.textContent = formatInt(row.responses);
+    if (studentsEl) studentsEl.textContent = students;
+    if (mobile) mobile.textContent = `${formatInt(row.responses)} / ${students}`;
+    if (fill) fill.style.width = `${barWidth(row)}%`;
+    if (pct) {
+      pct.textContent = formatPct(rate);
+      pct.classList.toggle("is-empty", rate == null);
+    }
+    const name = node.querySelector(".row-name");
+    if (name) {
+      const school = showSchoolSubtext() ? `<span class="row-school">${escapeHtml(row.school)}</span>` : "";
+      name.innerHTML = `${escapeHtml(row.label)}${tagsMarkup(row)}${school}`;
+    }
+  }
+
+  function patchVisibleRows() {
+    visibleRows().forEach(patchRow);
+  }
+
+  function renderStatus() {
+    els.updated.textContent = formatMoscow(state.updatedAt);
+    const failedCount = Object.keys(state.failed).length;
+    if (failedCount) {
+      els.statusLine.hidden = false;
+      els.statusLine.textContent = `Не обновлено: ${failedCount}`;
+    } else {
+      els.statusLine.hidden = true;
+      els.statusLine.textContent = "";
+    }
+    if (state.refreshing) {
+      els.refresh.disabled = true;
+      els.refresh.textContent = `${state.refreshDone} / ${state.refreshTotal}`;
+    } else {
+      els.refresh.disabled = false;
+      els.refresh.textContent = "Обновить";
+    }
   }
 
   function render() {
-    els.updated.textContent = formatMoscow(state.updatedAt);
-    renderKpis();
-    renderPills();
+    renderSummary();
+    renderSchools();
     renderList();
-    renderWarnings();
+    renderStatus();
+  }
+
+  function patchLive() {
+    renderSummary();
+    patchSchools();
+    patchVisibleRows();
+    renderStatus();
   }
 
   async function postJson(url, body) {
@@ -364,34 +410,27 @@
   function applySurveyResult(survey, result) {
     state.rows.forEach((row) => {
       if (row.slug !== survey.slug) return;
-      if (survey.selector) {
-        row.responses = result.countsByAnswer[row.answer_id] || 0;
-      } else {
-        row.responses = result.total;
-      }
+      row.responses = survey.selector ? (result.countsByAnswer[row.answer_id] || 0) : result.total;
     });
   }
 
   async function refresh() {
     if (state.refreshing || !state.data) return;
     state.refreshing = true;
-    els.refresh.disabled = true;
-    els.progress.hidden = false;
-    const surveys = state.data.surveys;
-    let done = 0;
-    els.progress.textContent = `Обновление 0 / ${surveys.length}…`;
+    state.refreshDone = 0;
+    state.refreshTotal = state.data.surveys.length;
+    renderStatus();
     const nextFailed = {};
 
-    await mapPool(surveys, CONCURRENCY, async (survey) => {
+    await mapPool(state.data.surveys, CONCURRENCY, async (survey) => {
       try {
         const result = await fetchSurvey(survey);
         applySurveyResult(survey, result);
       } catch (error) {
         nextFailed[survey.slug] = error && error.message ? error.message : "сеть недоступна";
       } finally {
-        done += 1;
-        els.progress.textContent = `Обновление ${done} / ${surveys.length}…`;
-        render();
+        state.refreshDone += 1;
+        patchLive();
       }
     });
 
@@ -399,9 +438,8 @@
     state.updatedAt = new Date().toISOString();
     writeCache();
     state.refreshing = false;
-    els.refresh.disabled = false;
-    els.progress.hidden = true;
-    render();
+    if (state.status !== "all" || state.query) renderList();
+    patchLive();
   }
 
   function bind() {
@@ -427,24 +465,27 @@
       const button = event.target.closest("[data-school]");
       if (!button) return;
       state.school = button.dataset.school;
-      render();
+      patchSchools();
+      renderList();
     });
   }
 
   async function init() {
     bind();
+    renderList();
+    renderStatus();
     try {
       const response = await fetch("data.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Не удалось загрузить data.json");
+      if (!response.ok) throw new Error("Нет данных");
       const data = await response.json();
       state.data = data;
       state.rows = cloneRows(data.rows);
       state.updatedAt = data.snapshot_at || data.generated_at;
+      state.refreshTotal = data.surveys.length;
       applyCache(readCache(), data.snapshot_at);
       render();
     } catch (error) {
-      els.loadError.hidden = false;
-      els.loadError.textContent = error && error.message ? error.message : "Ошибка загрузки данных";
+      els.list.innerHTML = `<div class="empty">${escapeHtml(error && error.message ? error.message : "Нет данных")}</div>`;
     }
   }
 
