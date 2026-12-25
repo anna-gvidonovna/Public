@@ -3,7 +3,9 @@
   const AUTH_URL = "https://core.testograf.ru/survey/v1/share/authorization";
   const LIST_URL = "https://core.testograf.ru/core/v1/list/response";
   const STAT_URL = "https://core.testograf.ru/core/v1/get/stat_question";
-  const CONCURRENCY = 5;
+  const CONCURRENCY = 3;
+  const RETRY_DELAY_MS = 800;
+  const FETCH_TIMEOUT_MS = 20000;
   const SKELETON_ROWS = 12;
   const Stats = window.VoStats;
 
@@ -27,6 +29,13 @@
     updated: document.getElementById("updated-at"),
     summaryMain: document.getElementById("summary-main"),
     statusLine: document.getElementById("status-line"),
+    statusText: document.getElementById("status-text"),
+    why: document.getElementById("btn-why"),
+    failDialog: document.getElementById("fail-dialog"),
+    failList: document.getElementById("fail-list"),
+    retryFailed: document.getElementById("btn-retry-failed"),
+    closeDialog: document.getElementById("btn-close-dialog"),
+    closeDialogX: document.getElementById("fail-dialog-x"),
     pills: document.getElementById("school-pills"),
     search: document.getElementById("search"),
     statusFilters: document.getElementById("status-filters"),
@@ -123,7 +132,7 @@
       if (typeof cached === "number") row.responses = cached;
     });
     state.updatedAt = cache.updatedAt;
-    state.failed = cache.failed && typeof cache.failed === "object" ? cache.failed : {};
+    state.failed = normalizeFailed(cache.failed);
     return true;
   }
 
@@ -373,16 +382,111 @@
     visibleRows().forEach(patchRow);
   }
 
+  function pluralRu(n, one, few, many) {
+    const n10 = n % 10;
+    const n100 = n % 100;
+    if (n100 >= 11 && n100 <= 14) return many;
+    if (n10 === 1) return one;
+    if (n10 >= 2 && n10 <= 4) return few;
+    return many;
+  }
+
+  function failedSurveysLabel(count) {
+    return `Не удалось обновить ${count} ${pluralRu(count, "опрос", "опроса", "опросов")}`;
+  }
+
+  function normalizeFailed(failed) {
+    if (!failed || typeof failed !== "object") return {};
+    const next = {};
+    Object.entries(failed).forEach(([slug, value]) => {
+      if (!value) return;
+      if (typeof value === "string") next[slug] = { kind: "unknown", detail: value };
+      else next[slug] = value;
+    });
+    return next;
+  }
+
+  function failureReason(info) {
+    if (!info) return { text: "Не удалось получить данные от Testograf", detail: "" };
+    if (info.status === 429) {
+      return { text: "Testograf временно ограничил частоту запросов — попробуйте повторить через минуту", detail: "" };
+    }
+    if (info.kind === "timeout") return { text: "Testograf не ответил вовремя (таймаут)", detail: "" };
+    if (info.kind === "network") {
+      return { text: "Нет ответа от сервера Testograf или пропало соединение (проверьте интернет или VPN)", detail: "" };
+    }
+    if (info.status === 401 || info.status === 403) {
+      return { text: "Доступ к результатам опроса закрыт или ссылка устарела", detail: "" };
+    }
+    if (info.status === 404) return { text: "Опрос не найден в Testograf", detail: "" };
+    if (info.status >= 500) return { text: "Временная ошибка на стороне сервера Testograf", detail: "" };
+    const detail = info.detail || (info.status ? `HTTP ${info.status}` : "");
+    return { text: "Не удалось получить данные от Testograf", detail };
+  }
+
+  function surveyFailureMeta(slug) {
+    const survey = (state.data && state.data.surveys.find((item) => item.slug === slug)) || null;
+    const rows = state.rows.filter((row) => row.slug === slug);
+    const schools = [...new Set(rows.map((row) => row.school))];
+    const programs = rows.map((row) => row.label);
+    return {
+      title: (survey && survey.title) || (rows[0] && rows[0].label) || slug,
+      href: (survey && survey.results_url) || (rows[0] && rows[0].results_url) || "",
+      schools,
+      programs,
+    };
+  }
+
+  function renderFailDialog() {
+    if (!els.failList) return;
+    const slugs = Object.keys(state.failed);
+    els.failList.innerHTML = slugs.map((slug) => {
+      const meta = surveyFailureMeta(slug);
+      const reason = failureReason(state.failed[slug]);
+      const programs = meta.programs.length ? meta.programs.join(" · ") : "";
+      const schools = meta.schools.join(", ");
+      const title = meta.href
+        ? `<a href="${escapeAttr(meta.href)}" target="_blank" rel="noopener">${escapeHtml(meta.title)}</a>`
+        : `<span>${escapeHtml(meta.title)}</span>`;
+      const detail = reason.detail ? ` <span class="fail-detail">${escapeHtml(reason.detail)}</span>` : "";
+      return `
+        <li class="fail-item">
+          ${title}
+          <p class="fail-meta">${escapeHtml([schools, programs].filter(Boolean).join(" · "))}</p>
+          <p class="fail-reason">${escapeHtml(reason.text)}${detail}</p>
+        </li>
+      `;
+    }).join("");
+    if (els.retryFailed) {
+      els.retryFailed.disabled = state.refreshing || !slugs.length;
+      els.retryFailed.textContent = state.refreshing ? "Повтор…" : "Повторить";
+    }
+  }
+
+  function openFailDialog() {
+    if (!Object.keys(state.failed).length || !els.failDialog) return;
+    renderFailDialog();
+    if (!els.failDialog.open) els.failDialog.showModal();
+  }
+
+  function closeFailDialog() {
+    if (els.failDialog && els.failDialog.open) els.failDialog.close();
+  }
+
   function renderStatus() {
     els.updated.textContent = formatMoscow(state.updatedAt);
     const failedCount = Object.keys(state.failed).length;
     if (failedCount) {
       els.statusLine.hidden = false;
-      els.statusLine.textContent = `Не обновлено: ${failedCount}`;
+      els.statusText.textContent = failedSurveysLabel(failedCount);
+      els.why.hidden = false;
+      els.why.disabled = state.refreshing;
     } else {
       els.statusLine.hidden = true;
-      els.statusLine.textContent = "";
+      els.statusText.textContent = "";
+      closeFailDialog();
     }
+    if (els.failDialog && els.failDialog.open) renderFailDialog();
     const label = els.refresh.querySelector(".btn-refresh-label");
     const fill = els.refresh.querySelector(".btn-refresh-progress-fill");
     const pct = state.refreshTotal ? Math.max(0, Math.min(100, (state.refreshDone / state.refreshTotal) * 100)) : 0;
@@ -415,28 +519,76 @@
     renderStatus();
   }
 
-  async function postJson(url, body) {
-    const response = await fetch(url, {
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function makeFailure(kind, extra) {
+    const error = new Error(extra && extra.detail ? extra.detail : kind);
+    error.kind = kind;
+    if (extra) Object.assign(error, extra);
+    return error;
+  }
+
+  function serializeFailure(error) {
+    if (!error) return { kind: "unknown", detail: "" };
+    if (error.kind) {
+      return {
+        kind: error.kind,
+        status: error.status || null,
+        step: error.step || "",
+        detail: error.detail || error.message || "",
+      };
+    }
+    if (error.name === "AbortError") return { kind: "timeout", detail: "timeout" };
+    if (error.name === "TypeError") return { kind: "network", detail: error.message || "Failed to fetch" };
+    return { kind: "unknown", detail: error.message || "" };
+  }
+
+  function isTransientFailure(error) {
+    const info = serializeFailure(error);
+    if (info.kind === "network" || info.kind === "timeout") return true;
+    if (info.status === 429) return true;
+    if (info.status >= 500) return true;
+    return false;
+  }
+
+  async function fetchWithTimeout(url, options) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } catch (error) {
+      if (error && error.name === "AbortError") throw makeFailure("timeout", { detail: "timeout" });
+      if (error && error.name === "TypeError") throw makeFailure("network", { detail: error.message || "Failed to fetch" });
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function postJson(url, body, step) {
+    const response = await fetchWithTimeout(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(body),
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw makeFailure("http", { status: response.status, step, detail: `HTTP ${response.status}` });
     return response.json();
   }
 
-  async function postForm(url, fields) {
+  async function postForm(url, fields, step) {
     const form = new FormData();
     Object.entries(fields).forEach(([key, value]) => form.append(key, value));
-    const response = await fetch(url, { method: "POST", body: form });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const response = await fetchWithTimeout(url, { method: "POST", body: form });
+    if (!response.ok) throw makeFailure("http", { status: response.status, step, detail: `HTTP ${response.status}` });
     return response.json();
   }
 
   async function fetchSurvey(survey) {
-    const auth = await postJson(AUTH_URL, { shareUrl: survey.linkId, surveyUrl: survey.slug });
+    const auth = await postJson(AUTH_URL, { shareUrl: survey.linkId, surveyUrl: survey.slug }, "authorization");
     if (!auth || auth.code !== 0 || !auth.surveyId || !auth.shareToken) {
-      throw new Error(auth && auth.message ? auth.message : "ошибка авторизации");
+      throw makeFailure("unknown", { step: "authorization", detail: auth && auth.message ? auth.message : "ошибка авторизации" });
     }
 
     const list = await postForm(LIST_URL, {
@@ -444,9 +596,9 @@
       shareToken: auth.shareToken,
       page: "1",
       limit: "500",
-    });
+    }, "list");
     if (!list || list.code !== 0 || typeof list.count !== "number") {
-      throw new Error(list && list.message ? list.message : "ошибка списка ответов");
+      throw makeFailure("unknown", { step: "list", detail: list && list.message ? list.message : "ошибка списка ответов" });
     }
 
     const countsByAnswer = {};
@@ -457,9 +609,9 @@
         question: JSON.stringify([survey.selector.question_id]),
         page: "1",
         limit: "500",
-      });
+      }, "stat");
       if (!stat || stat.code !== 0) {
-        throw new Error(stat && stat.message ? stat.message : "ошибка статистики вопроса");
+        throw makeFailure("unknown", { step: "stat", detail: stat && stat.message ? stat.message : "ошибка статистики вопроса" });
       }
       const block = Array.isArray(stat.stat) ? stat.stat.find((item) => item.id === survey.selector.question_id) || stat.stat[0] : null;
       (block && block.responses ? block.responses : []).forEach((item) => {
@@ -468,6 +620,16 @@
     }
 
     return { total: list.count, countsByAnswer };
+  }
+
+  async function fetchSurveyWithRetry(survey) {
+    try {
+      return await fetchSurvey(survey);
+    } catch (error) {
+      if (!isTransientFailure(error)) throw error;
+      await sleep(RETRY_DELAY_MS);
+      return fetchSurvey(survey);
+    }
   }
 
   async function mapPool(items, limit, worker) {
@@ -489,20 +651,25 @@
     });
   }
 
-  async function refresh() {
+  async function refresh(failedOnly) {
     if (state.refreshing || !state.data) return;
+    const surveys = failedOnly
+      ? state.data.surveys.filter((survey) => state.failed[survey.slug])
+      : state.data.surveys;
+    if (!surveys.length) return;
     state.refreshing = true;
     state.refreshDone = 0;
-    state.refreshTotal = state.data.surveys.length;
+    state.refreshTotal = surveys.length;
     renderStatus();
-    const nextFailed = {};
+    const nextFailed = failedOnly ? { ...state.failed } : {};
 
-    await mapPool(state.data.surveys, CONCURRENCY, async (survey) => {
+    await mapPool(surveys, CONCURRENCY, async (survey) => {
       try {
-        const result = await fetchSurvey(survey);
+        const result = await fetchSurveyWithRetry(survey);
         applySurveyResult(survey, result);
+        delete nextFailed[survey.slug];
       } catch (error) {
-        nextFailed[survey.slug] = error && error.message ? error.message : "сеть недоступна";
+        nextFailed[survey.slug] = serializeFailure(error);
       } finally {
         state.refreshDone += 1;
         patchLive();
@@ -588,8 +755,19 @@
     window.addEventListener("scroll", closeTips, true);
   }
 
+  function bindFailDialog() {
+    els.why.addEventListener("click", openFailDialog);
+    els.closeDialog.addEventListener("click", closeFailDialog);
+    els.closeDialogX.addEventListener("click", closeFailDialog);
+    els.retryFailed.addEventListener("click", () => refresh(true));
+    els.failDialog.addEventListener("click", (event) => {
+      if (event.target === els.failDialog) closeFailDialog();
+    });
+  }
+
   function bind() {
-    els.refresh.addEventListener("click", refresh);
+    els.refresh.addEventListener("click", () => refresh(false));
+    bindFailDialog();
     els.search.addEventListener("input", () => {
       state.query = els.search.value;
       renderList();
